@@ -1,0 +1,17 @@
+{
+  "name": "my-portfolio-monorepo",
+  "version": "2.0.0",
+  "description": "Rebuilt Portfolio of Abirham Demilew (React, Node.js, Express, Supabase PostgreSQL)",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build",
+    "start": "node server/src/server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "author": "Abirham Demilew",
+  "license": "MIT"
+}
