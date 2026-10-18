@@ -1,22 +1,22 @@
 /* ============================================
    ADMIN PANEL — CSS
-   Green brand #16a34a, full dark mode support
+   Golden & White Brand (#d4af37), full dark mode support
    ============================================ */
 :root {
-    --p:          #16a34a;
-    --p-dark:     #15803d;
-    --p-glow:     rgba(22,163,74,0.2);
-    --p-light:    #22c55e;
+    --p:          #d4af37;
+    --p-dark:     #b8860b;
+    --p-glow:     rgba(212,175,55,0.25);
+    --p-light:    #f3d36b;
 
-    --bg:         #f0fdf4;
+    --bg:         #fffdfa;
     --surface:    #ffffff;
-    --surface-2:  #f9fafb;
+    --surface-2:  #faf8f2;
     --border:     #e5e7eb;
-    --border-g:   #d1fae5;
+    --border-g:   #f1e6cf;
 
-    --text:       #111827;
-    --text-2:     #374151;
-    --text-3:     #6b7280;
+    --text:       #18181b;
+    --text-2:     #3f3f46;
+    --text-3:     #71717a;
 
     --red:        #ef4444;
     --red-bg:     #fef2f2;
@@ -27,8 +27,8 @@
     --purple:     #8b5cf6;
     --purple-bg:  #f5f3ff;
 
-    --shadow:     0 1px 4px rgba(0,0,0,0.08);
-    --shadow-md:  0 4px 16px rgba(0,0,0,0.1);
+    --shadow:     0 1px 4px rgba(0,0,0,0.06);
+    --shadow-md:  0 4px 16px rgba(0,0,0,0.08);
     --radius:     10px;
     --radius-sm:  6px;
     --sidebar-w:  240px;
@@ -37,14 +37,14 @@
 }
 
 [data-theme="dark"] {
-    --bg:        #0a0f0d;
-    --surface:   #111c16;
-    --surface-2: #172412;
-    --border:    #1f2d24;
-    --border-g:  #1a3a28;
-    --text:      #f0fdf4;
-    --text-2:    #d1fae5;
-    --text-3:    #86efac;
+    --bg:        #0c0c0e;
+    --surface:   #141418;
+    --surface-2: #1b1b22;
+    --border:    #242429;
+    --border-g:  #332d1e;
+    --text:      #ffffff;
+    --text-2:    #e4e4e7;
+    --text-3:    #d4af37;
     --red-bg:    #1f0f0f;
     --blue-bg:   #0f1929;
     --orange-bg: #1f1108;
@@ -245,8 +245,8 @@ textarea { resize: vertical; }
 .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 .nav-item:hover { background: var(--bg); color: var(--p); }
-.nav-item.active { background: #dcfce7; color: var(--p); font-weight: 700; }
-[data-theme="dark"] .nav-item.active { background: #1a3a28; }
+.nav-item.active { background: #fef9ed; color: var(--p); font-weight: 700; }
+[data-theme="dark"] .nav-item.active { background: #282215; }
 
 .badge {
     margin-left: auto;
@@ -284,7 +284,7 @@ textarea { resize: vertical; }
 .btn-logout { color: var(--red); }
 .btn-logout:hover { background: var(--red-bg); }
 .btn-viewsite { color: var(--p); border: 1px solid var(--border-g); }
-.btn-viewsite:hover { background: #dcfce7; }
+.btn-viewsite:hover { background: #fef9ed; }
 .btn-logout svg, .btn-viewsite svg { width: 16px; height: 16px; }
 
 /* ── MAIN CONTENT ── */
@@ -426,7 +426,8 @@ textarea { resize: vertical; }
 }
 .stat-card-icon svg { width: 22px; height: 22px; }
 
-.stat-card.green .stat-card-icon { background: #dcfce7; color: var(--p); }
+.stat-card.green .stat-card-icon { background: #fef9ed; color: var(--p); }
+[data-theme="dark"] .stat-card.green .stat-card-icon { background: #282215; }
 .stat-card.blue  .stat-card-icon { background: var(--blue-bg); color: var(--blue); }
 .stat-card.orange .stat-card-icon { background: var(--orange-bg); color: var(--orange); }
 .stat-card.purple .stat-card-icon { background: var(--purple-bg); color: var(--purple); }
@@ -623,7 +624,7 @@ textarea { resize: vertical; }
 
 .role-badge {
     align-self: flex-start;
-    background: #dcfce7;
+    background: #fef9ed;
     color: var(--p);
     font-size: 0.62rem;
     font-weight: 800;
@@ -632,7 +633,7 @@ textarea { resize: vertical; }
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
-[data-theme="dark"] .role-badge { background: #1a3a28; }
+[data-theme="dark"] .role-badge { background: #282215; }
 
 /* ════════════════════════════════════════
    MESSAGES PANEL
@@ -689,7 +690,7 @@ textarea { resize: vertical; }
 
 .message-actions { display: flex; gap: 0.5rem; }
 
-.btn-read  { background: #dcfce7; color: var(--p); }
+.btn-read  { background: #fef9ed; color: var(--p); }
 .btn-read:hover  { background: var(--p); color: white; }
 .btn-delete { background: var(--red-bg); color: var(--red); }
 .btn-delete:hover { background: var(--red); color: white; }
@@ -741,14 +742,14 @@ textarea { resize: vertical; }
 
 .project-admin-cat {
     padding: 0.2rem 0.65rem;
-    background: #dcfce7;
+    background: #fef9ed;
     color: var(--p);
     border-radius: 20px;
     font-size: 0.72rem;
     font-weight: 700;
     flex-shrink: 0;
 }
-[data-theme="dark"] .project-admin-cat { background: #1a3a28; }
+[data-theme="dark"] .project-admin-cat { background: #282215; }
 
 .project-admin-actions { display: flex; gap: 0.4rem; }
 

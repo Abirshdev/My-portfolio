@@ -54,7 +54,10 @@ export default function Testimonials() {
     fetch(getApiUrl('/api/testimonials'))
       .then(r => r.json())
       .then(data => {
-        if (Array.isArray(data) && data.length) setReviews(data);
+        if (Array.isArray(data) && data.length) {
+          const unique = Array.from(new Map(data.map(t => [t.author_name, t])).values());
+          setReviews(unique);
+        }
       })
       .catch(() => {});
   }, []);

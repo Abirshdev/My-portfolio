@@ -8,10 +8,10 @@ function ProjectCard({ project, index }) {
 
   const getGradient = (name, cat) => {
     if (name.includes('Hospital')) return 'linear-gradient(135deg, #2563eb, #1d4ed8)';
-    if (name.includes('Grocery')) return 'linear-gradient(135deg, #16a34a, #0d9488)';
+    if (name.includes('Grocery')) return 'linear-gradient(135deg, #d4af37, #b8860b)';
     if (name.includes('Task')) return 'linear-gradient(135deg, #0d9488, #0f766e)';
     if (name.includes('Portfolio')) return 'linear-gradient(135deg, #7c3aed, #6d28d9)';
-    return 'linear-gradient(135deg, #16a34a, #15803d)';
+    return 'linear-gradient(135deg, #d4af37, #996515)';
   };
 
   const getPlaceholderIcon = (name) => {
@@ -137,7 +137,11 @@ export default function Projects() {
     fetch(getApiUrl('/api/projects'))
       .then(r => r.json())
       .then(data => {
-        setProjects(data);
+        // Defensively deduplicate by name to prevent any redundant project cards
+        const unique = Array.isArray(data)
+          ? Array.from(new Map(data.map(p => [p.name, p])).values())
+          : [];
+        setProjects(unique);
         setLoading(false);
       })
       .catch(err => {

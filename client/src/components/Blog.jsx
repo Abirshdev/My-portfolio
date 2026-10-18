@@ -6,7 +6,7 @@ function BlogCard({ post, index }) {
   const tiltRef = use3DTilt(8);
 
   const getGradient = (i) => {
-    if (i === 0) return 'linear-gradient(135deg, #16a34a, #15803d)';
+    if (i === 0) return 'linear-gradient(135deg, #d4af37, #b8860b)';
     if (i === 1) return 'linear-gradient(135deg, #0d9488, #0f766e)';
     return 'linear-gradient(135deg, #7c3aed, #6d28d9)';
   };
@@ -89,7 +89,10 @@ export default function Blog() {
     fetch(getApiUrl('/api/blog'))
       .then(r => r.json())
       .then(data => {
-        if (Array.isArray(data) && data.length) setPosts(data);
+        if (Array.isArray(data) && data.length) {
+          const unique = Array.from(new Map(data.map(p => [p.title, p])).values());
+          setPosts(unique);
+        }
       })
       .catch(() => {});
   }, []);
