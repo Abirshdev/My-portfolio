@@ -18,11 +18,17 @@ export default function AdminLogin({ onLoginSuccess }) {
       const res = await fetch(getApiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({ username: username.trim(), password })
       });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Authentication failed');
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        throw new Error('Backend server is waking up or starting. Please wait 15 seconds and try again.');
+      }
+
+      if (!res.ok) throw new Error(data?.error || 'Invalid username or password');
 
       localStorage.setItem('adm_token', data.token);
       localStorage.setItem('adm_user', JSON.stringify(data.user));
@@ -104,6 +110,10 @@ export default function AdminLogin({ onLoginSuccess }) {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <p style={{ fontSize: '0.78rem', color: '#71717a', marginTop: '1.25rem', textAlign: 'center' }}>
+          Default login: <span style={{ color: '#d4af37', fontWeight: '700' }}>admin</span> / <span style={{ color: '#d4af37', fontWeight: '700' }}>admin123</span>
+        </p>
 
         <Link to="/" className="back-link">← Back to Portfolio</Link>
       </div>
