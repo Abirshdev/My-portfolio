@@ -7,6 +7,9 @@ import MessagesPanel from '../components/admin/MessagesPanel';
 import ProjectsPanel from '../components/admin/ProjectsPanel';
 import UsersPanel from '../components/admin/UsersPanel';
 import SettingsPanel from '../components/admin/SettingsPanel';
+import NavigationPanel from '../components/admin/NavigationPanel';
+import ExperiencePanel from '../components/admin/ExperiencePanel';
+import SystemPanel from '../components/admin/SystemPanel';
 import { getApiUrl } from '../utils/api';
 import '../styles/admin.css';
 
@@ -89,14 +92,17 @@ export default function AdminPage() {
         />
 
         {activePanel === 'analytics' && <AnalyticsPanel />}
+        {activePanel === 'navigation' && canManage && <NavigationPanel />}
+        {activePanel === 'experience' && canManage && <ExperiencePanel />}
+        {activePanel === 'projects' && canManage && <ProjectsPanel />}
         {activePanel === 'messages' && (
           <MessagesPanel canManage={canManage} onUnreadChange={setUnreadCount} />
         )}
-        {activePanel === 'projects' && canManage && <ProjectsPanel />}
+        {activePanel === 'system' && canManage && <SystemPanel currentUser={user} />}
+        {activePanel === 'settings' && canManage && <SettingsPanel />}
         {activePanel === 'users' && role === 'superadmin' && (
           <UsersPanel currentUser={user} />
         )}
-        {activePanel === 'settings' && canManage && <SettingsPanel />}
       </main>
     </div>
   );

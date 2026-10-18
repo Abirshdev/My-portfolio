@@ -917,3 +917,91 @@ textarea { resize: vertical; }
     .panel { padding: 1.25rem 1rem; }
     .stat-cards { grid-template-columns: 1fr 1fr; }
 }
+
+/* ════════════════════════════════════════
+   PORTFOLIO CMS STYLING (Gold & White)
+════════════════════════════════════════ */
+.cms-subtabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+}
+
+.cms-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.55rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cms-tab-btn:hover {
+    color: var(--p);
+    border-color: var(--border-g);
+    background: var(--surface-2);
+    transform: translateY(-1px);
+}
+
+.cms-tab-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.05));
+    border-color: var(--p);
+    color: var(--p);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+.cms-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cms-card:hover {
+    border-color: rgba(212, 175, 55, 0.35);
+}
+
+.cms-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.cms-table th {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--p);
+    border-bottom: 2px solid var(--border-g);
+    background: rgba(212, 175, 55, 0.03);
+}
+
+.cms-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-1);
+    vertical-align: middle;
+}
+
+.cms-table tr:hover td {
+    background: rgba(212, 175, 55, 0.04);
+}
+
+.cms-table tr:last-child td {
+    border-bottom: none;
+}
+

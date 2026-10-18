@@ -180,14 +180,64 @@ export const localStore = {
     },
     branding: {
       profile_photo: '/profile.jpg',
-      favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23fff' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E"
+      favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4af37'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E"
     }
   },
+  experiences: [
+    {
+      id: '1',
+      title: 'Full Stack Lead Developer',
+      company: 'Smart Hospital Queue Management (SHQMS)',
+      period: '2024 - Present',
+      location: 'Bahir Dar, Ethiopia',
+      description: 'Architected and built real-time healthcare queue management system. Developed live doctor and patient dashboards, triage routing, and automated SMS queue notifications.',
+      tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
+      status: 'active',
+      display_order: 1
+    },
+    {
+      id: '2',
+      title: 'Full Stack Software Engineer',
+      company: 'Campus PC Monitoring System',
+      period: '2023 - 2024',
+      location: 'Bahir Dar University',
+      description: 'Engineered student PC check-in/check-out security tracking system. Built role-based access for gatekeepers, automated barcode validation, and real-time audit logs.',
+      tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Tailwind CSS'],
+      status: 'completed',
+      display_order: 2
+    },
+    {
+      id: '3',
+      title: 'MERN Stack & Mobile Web Specialist',
+      company: 'Smart Grocery Solutions',
+      period: '2023 - 2024',
+      location: 'Freelance / Remote',
+      description: 'Designed and deployed intelligent grocery shopping and inventory tracking application with instant budget calculations, offline cart persistence, and clean UI.',
+      tags: ['React', 'Node.js', 'MongoDB', 'Vercel'],
+      status: 'completed',
+      display_order: 3
+    }
+  ],
+  navigation_items: [
+    { id: '1', title: 'Home', section_id: 'home', url: '#home', order: 0, is_visible: true, is_active: true },
+    { id: '2', title: 'About', section_id: 'about', url: '#about', order: 1, is_visible: true, is_active: false },
+    { id: '3', title: 'Experience', section_id: 'experience', url: '#experience', order: 2, is_visible: true, is_active: false },
+    { id: '4', title: 'Projects', section_id: 'projects', url: '#projects', order: 3, is_visible: true, is_active: false },
+    { id: '5', title: 'Skills', section_id: 'skills', url: '#skills', order: 4, is_visible: true, is_active: false },
+    { id: '6', title: 'Reviews', section_id: 'testimonials', url: '#testimonials', order: 5, is_visible: true, is_active: false },
+    { id: '7', title: 'Blog', section_id: 'blog', url: '#blog', order: 6, is_visible: true, is_active: false },
+    { id: '8', title: 'Contact', section_id: 'contact', url: '#contact', order: 7, is_visible: true, is_active: false }
+  ],
+  activity_logs: [
+    { id: '1', action: 'User Login', user: 'admin', ip: '127.0.0.1', details: 'Admin logged in successfully', created_at: new Date().toISOString() },
+    { id: '2', action: 'Portfolio Rebuild', user: 'system', ip: '127.0.0.1', details: 'Upgraded to Gold & White luxury theme and purged old portfolio', created_at: new Date(Date.now() - 3600000).toISOString() },
+    { id: '3', action: 'Deduplication', user: 'system', ip: '127.0.0.1', details: 'Cleaned redundant projects and reviews in database', created_at: new Date(Date.now() - 7200000).toISOString() }
+  ],
   admin_users: [
     {
       id: '1',
       username: 'admin',
-      password: 'admin123', // compared via bcrypt in auth
+      password: 'admin123',
       role: 'superadmin',
       created_at: new Date().toISOString()
     }

@@ -11,6 +11,9 @@ import testimonialsRouter from './routes/testimonials.js';
 import blogRouter from './routes/blog.js';
 import settingsRouter from './routes/settings.js';
 import authRouter from './routes/auth.js';
+import experienceRouter from './routes/experience.js';
+import navigationRouter from './routes/navigation.js';
+import systemRouter from './routes/system.js';
 
 dotenv.config();
 
@@ -43,6 +46,9 @@ app.use('/api/testimonials', testimonialsRouter);
 app.use('/api/blog', blogRouter);
 app.use('/api/settings', settingsRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/experience', experienceRouter);
+app.use('/api/navigation', navigationRouter);
+app.use('/api/system', systemRouter);
 
 // 404 handler for undefined API routes
 app.use('/api/*', (req, res) => {
