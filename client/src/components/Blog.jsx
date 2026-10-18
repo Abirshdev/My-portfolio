@@ -7,8 +7,8 @@ function BlogCard({ post, index }) {
 
   const getGradient = (i) => {
     if (i === 0) return 'linear-gradient(135deg, #d4af37, #b8860b)';
-    if (i === 1) return 'linear-gradient(135deg, #0d9488, #0f766e)';
-    return 'linear-gradient(135deg, #7c3aed, #6d28d9)';
+    if (i === 1) return 'linear-gradient(135deg, #e5a93c, #996515)';
+    return 'linear-gradient(135deg, #f59e0b, #78520a)';
   };
 
   const getIcon = (i) => {

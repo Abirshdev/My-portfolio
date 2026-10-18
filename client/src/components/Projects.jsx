@@ -7,10 +7,10 @@ function ProjectCard({ project, index }) {
   const tiltRef = use3DTilt(10);
 
   const getGradient = (name, cat) => {
-    if (name.includes('Hospital')) return 'linear-gradient(135deg, #2563eb, #1d4ed8)';
-    if (name.includes('Grocery')) return 'linear-gradient(135deg, #d4af37, #b8860b)';
-    if (name.includes('Task')) return 'linear-gradient(135deg, #0d9488, #0f766e)';
-    if (name.includes('Portfolio')) return 'linear-gradient(135deg, #7c3aed, #6d28d9)';
+    if (name.includes('Hospital')) return 'linear-gradient(135deg, #d4af37, #b8860b)';
+    if (name.includes('Grocery')) return 'linear-gradient(135deg, #e5a93c, #996515)';
+    if (name.includes('Task')) return 'linear-gradient(135deg, #f59e0b, #d4af37)';
+    if (name.includes('Commerce')) return 'linear-gradient(135deg, #cca43b, #855809)';
     return 'linear-gradient(135deg, #d4af37, #996515)';
   };
 
@@ -150,7 +150,9 @@ export default function Projects() {
       });
   }, []);
 
-  const filtered = projects.filter(p => filter === 'all' || p.category === filter);
+  const filtered = projects
+    .filter(p => !p.name.toLowerCase().includes('portfolio website'))
+    .filter(p => filter === 'all' || p.category === filter);
 
   return (
     <section id="projects" className="projects reveal visible">

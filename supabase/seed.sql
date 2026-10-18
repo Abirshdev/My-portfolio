@@ -60,17 +60,6 @@ VALUES
     NULL,
     FALSE,
     5
-),
-(
-    'Portfolio Website',
-    'frontend',
-    'Modern, responsive portfolio with smooth animations, dark mode, analytics, and admin panel.',
-    'https://my-portfolio-5amg.onrender.com',
-    NULL,
-    ARRAY['React', 'Vite', 'Node.js', 'Supabase'],
-    NULL,
-    FALSE,
-    6
 )
 ON CONFLICT DO NOTHING;
 

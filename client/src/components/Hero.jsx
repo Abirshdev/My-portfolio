@@ -133,7 +133,7 @@ export default function Hero({ visitorCount = 0 }) {
 
             <div className="hero-stats">
               <div className="stat">
-                <span className="stat-num">6+</span>
+                <span className="stat-num">5+</span>
                 <span className="stat-label">Projects</span>
               </div>
               <div className="stat-divider"></div>
@@ -149,10 +149,28 @@ export default function Hero({ visitorCount = 0 }) {
             </div>
 
             <div className="hero-buttons">
-              <a href="#projects" className="btn btn-primary">View My Work</a>
-              <a href="#contact" className="btn btn-secondary">Get In Touch</a>
+              <a
+                href="#projects"
+                className="btn btn-primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                View My Work
+              </a>
+              <a
+                href="#contact"
+                className="btn btn-secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                Get In Touch
+              </a>
               <a href="/Abirsh CV.pdf" download="Abirsh_CV.pdf" className="btn btn-cv">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                   <polyline points="7 10 12 15 17 10" />
                   <line x1="12" y1="15" x2="12" y2="3" />
@@ -164,8 +182,16 @@ export default function Hero({ visitorCount = 0 }) {
         </div>
       </div>
 
-      <a href="#about" className="scroll-down-arrow" aria-label="Scroll down">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <a
+        href="#about"
+        className="scroll-down-arrow"
+        aria-label="Scroll down"
+        onClick={(e) => {
+          e.preventDefault();
+          document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </a>

@@ -102,19 +102,6 @@ export const localStore = {
       is_featured: false,
       display_order: 5,
       created_at: new Date('2025-02-10').toISOString()
-    },
-    {
-      id: '6',
-      name: 'Portfolio Website',
-      category: 'frontend',
-      description: 'Modern, responsive portfolio with smooth animations, dark mode, analytics, and admin panel.',
-      live_url: 'https://my-portfolio-5amg.onrender.com',
-      github_url: null,
-      tags: ['React', 'Vite', 'Node.js', 'Supabase'],
-      image_url: null,
-      is_featured: false,
-      display_order: 6,
-      created_at: new Date('2025-07-20').toISOString()
     }
   ],
   testimonials: [

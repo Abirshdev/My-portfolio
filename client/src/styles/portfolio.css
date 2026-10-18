@@ -64,7 +64,29 @@
    ============================================ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 1.25rem);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--bg);
+}
+
+/* Luxury Soft Gold & White Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    border-radius: 9999px;
+    border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-light);
+}
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -327,15 +349,16 @@ section[id] { scroll-margin-top: var(--nav-h); }
 }
 
 .btn-cv {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #1f2937;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #ffffff;
+    font-weight: 700;
 }
 
 .btn-cv svg { width: 16px; height: 16px; }
 
 .btn-cv:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(245,158,11,0.4);
+    box-shadow: 0 8px 28px rgba(212, 175, 55, 0.45);
 }
 
 .btn-outline {
@@ -934,15 +957,16 @@ section[id] { scroll-margin-top: var(--nav-h); }
 .featured-badge {
     position: absolute;
     top: 12px; right: 12px;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #1f2937;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #ffffff;
     font-size: 0.7rem;
     font-weight: 800;
-    padding: 0.25rem 0.7rem;
+    padding: 0.25rem 0.75rem;
     border-radius: var(--radius-full);
     z-index: 10;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
 }
 
 .project-image {
@@ -1167,7 +1191,7 @@ section[id] { scroll-margin-top: var(--nav-h); }
 }
 
 .testimonial-stars {
-    color: #f59e0b;
+    color: var(--primary);
     font-size: 1rem;
     letter-spacing: 2px;
     margin-bottom: 0.75rem;

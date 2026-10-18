@@ -427,10 +427,13 @@ textarea { resize: vertical; }
 .stat-card-icon svg { width: 22px; height: 22px; }
 
 .stat-card.green .stat-card-icon { background: #fef9ed; color: var(--p); }
-[data-theme="dark"] .stat-card.green .stat-card-icon { background: #282215; }
-.stat-card.blue  .stat-card-icon { background: var(--blue-bg); color: var(--blue); }
-.stat-card.orange .stat-card-icon { background: var(--orange-bg); color: var(--orange); }
-.stat-card.purple .stat-card-icon { background: var(--purple-bg); color: var(--purple); }
+[data-theme="dark"] .stat-card.green .stat-card-icon { background: #282215; color: var(--p); }
+.stat-card.blue  .stat-card-icon { background: #faf4e3; color: #b8860b; }
+[data-theme="dark"] .stat-card.blue  .stat-card-icon { background: #231e13; color: #d4af37; }
+.stat-card.orange .stat-card-icon { background: #fdf6e7; color: #d4af37; }
+[data-theme="dark"] .stat-card.orange .stat-card-icon { background: #231e13; color: #f3d36b; }
+.stat-card.purple .stat-card-icon { background: #f7eed3; color: #996515; }
+[data-theme="dark"] .stat-card.purple .stat-card-icon { background: #231e13; color: #cca43b; }
 
 .stat-num   { font-size: 1.7rem; font-weight: 800; line-height: 1; }
 .stat-label { font-size: 0.8rem; color: var(--text-3); margin-top: 2px; }
@@ -858,9 +861,9 @@ textarea { resize: vertical; }
     vertical-align: middle;
 }
 
-.role-superadmin { background: var(--purple-bg); color: var(--purple); border: 1px solid #c4b5fd; }
-.role-admin      { background: var(--blue-bg);   color: var(--blue);   border: 1px solid #93c5fd; }
-.role-viewer     { background: var(--orange-bg); color: var(--orange); border: 1px solid #fdba74; }
+.role-superadmin { background: #fef9ed; color: #b8860b; border: 1px solid #e5a93c; }
+.role-admin      { background: #faf4e3; color: #d4af37; border: 1px solid #f1e6cf; }
+.role-viewer     { background: #f7eed3; color: #996515; border: 1px solid #dfb15b; }
 
 /* ════════════════════════════════════════
    RESPONSIVE

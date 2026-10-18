@@ -27,6 +27,19 @@ export default function Navbar() {
 
   const closeMenu = () => setIsMenuOpen(false);
 
+  const handleNavClick = (e, href) => {
+    e.preventDefault();
+    closeMenu();
+    if (href === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const navItems = [
     { href: '#home', label: 'Home', id: 'home' },
     { href: '#about', label: 'About', id: 'about' },
@@ -47,7 +60,7 @@ export default function Navbar() {
 
       <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
         <div className="container nav-container">
-          <a href="#home" className="logo" onClick={closeMenu}>
+          <a href="#home" className="logo" onClick={(e) => handleNavClick(e, '#home')}>
             <span className="logo-icon">AD</span>
             <span>Abirham Demilew</span>
           </a>
@@ -58,7 +71,7 @@ export default function Navbar() {
                 <a
                   href={item.href}
                   className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-                  onClick={closeMenu}
+                  onClick={(e) => handleNavClick(e, item.href)}
                 >
                   {item.label}
                 </a>
