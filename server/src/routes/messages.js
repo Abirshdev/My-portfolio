@@ -7,17 +7,22 @@ const router = express.Router();
 // POST /api/messages - Public (Contact form submission)
 router.post('/', async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
-
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: 'Name, email, and message are required' });
+    const { name, email, subject = '', message } = req.body || {};
+    if (![name, email, subject, message].every(value => typeof value === 'string')) {
+      return res.status(400).json({ error: 'Invalid contact fields' });
+    }
+    const fields = {
+      name: name.trim(), email: email.trim(), subject: subject.trim(), message: message.trim()
+    };
+    if (!fields.name || !fields.email || !fields.message || fields.name.length > 100 ||
+        fields.email.length > 254 || fields.subject.length > 180 || fields.message.length > 5000 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email) ||
+        [fields.email, fields.name, fields.subject].some(value => /[\r\n]/.test(value))) {
+      return res.status(400).json({ error: 'Check your name, email, subject and message' });
     }
 
     const newMessage = {
-      name: name.trim(),
-      email: email.trim(),
-      subject: subject ? subject.trim() : '',
-      message: message.trim(),
+      ...fields,
       is_read: false,
       email_sent: false,
       ip_address: req.ip || req.headers['x-forwarded-for'] || '',
@@ -25,21 +30,19 @@ router.post('/', async (req, res) => {
     };
 
     if (isSupabaseConfigured) {
-      const { data, error } = await supabase
-        .from('contact_messages')
-        .insert([newMessage])
-        .select()
-        .single();
-
+      const { error } = await supabase.from('contact_messages').insert([newMessage]);
       if (error) throw error;
-      return res.status(201).json({ success: true, message: 'Message sent successfully', data });
+      return res.status(201).json({ success: true });
     }
 
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(503).json({ error: 'Contact inbox is unavailable' });
+    }
     newMessage.id = Date.now().toString();
     localStore.contact_messages.unshift(newMessage);
-    res.status(201).json({ success: true, message: 'Message saved successfully', data: newMessage });
+    res.status(201).json({ success: true, local: true });
   } catch (err) {
-    console.error('Error saving contact message:', err);
+    console.error('Error saving contact message', err.code || 'storage failure');
     res.status(500).json({ error: 'Failed to submit contact message' });
   }
 });

@@ -1,0 +1,32 @@
+.gh-summary, .repo-name, .repo-meta, .repo-meta span, .gh-fallback a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.gh-summary { flex-wrap: wrap; justify-content: space-between; margin-bottom: 1.15rem; }
+.gh-summary span, .repo-list time, .repo-meta { color: var(--text-3); font-size: .86rem; }
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  list-style: none;
+  gap: 1.25rem;
+}
+.repo-list a, .gh-fallback {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.4rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: border-color var(--transition);
+}
+.repo-list a:hover { border-color: var(--line); }
+.repo-name { font-size: 1.13rem; font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.repo-name svg, .repo-meta strong, .gh-fallback a { color: var(--primary); }
+.repo-name svg:last-child { margin-left: auto; }
+.repo-list time { padding-block: .6rem 1.25rem; }
+.repo-meta { margin-top: auto; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border); padding-top: .87rem; }
+.repo-meta span { gap: .28rem; }
+.gh-fallback { gap: 1rem; }
+.gh-fallback a { font-weight: 600; width: fit-content; }

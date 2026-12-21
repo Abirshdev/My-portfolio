@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { use3DTilt } from '../utils/use3DTilt';
 import { trackProjectClick } from '../utils/analytics';
 import Icon from './Icon';
@@ -6,6 +6,8 @@ import Dialog from './Dialog';
 import '../styles/projects.css';
 
 import { availableFilters, categories } from '../data/projectFilters';
+
+const Architecture = lazy(() => import('./projects/Architecture'));
 
 function ProjectArt({ project }) {
   const [failed, setFailed] = useState(false);
@@ -59,14 +61,29 @@ function ProjectCard({ project, onProject }) {
 }
 
 export function ProjectDialog({ project, onClose }) {
+  const [technical, setTechnical] = useState(false);
   return (
     <Dialog label={project.name} className="project-dialog" onClose={onClose}>
-      <ProjectArt project={project} />
+      {!technical && <ProjectArt project={project} />}
       <div className="detail-copy">
         <span className="eyebrow">{categories[project.category] || project.category} project</span>
         <h2>{project.name}</h2>
-        <p>{project.description}</p>
-        <div className="tags">{project.tags?.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
+        {project.is_featured && (
+          <div className="switcher project-views" role="group" aria-label="Project details view">
+            <button aria-pressed={!technical} aria-controls="project-details" onClick={() => setTechnical(false)}>Overview</button>
+            <button aria-pressed={technical} aria-controls="project-details" onClick={() => setTechnical(true)}>
+              Tech &amp; Architecture
+            </button>
+          </div>
+        )}
+        <div id="project-details">
+          {technical ? (
+            <Suspense fallback={<p role="status">Loading architecture…</p>}><Architecture project={project} /></Suspense>
+          ) : <>
+            <p>{project.description}</p>
+            <div className="tags">{project.tags?.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
+          </>}
+        </div>
         <div className="work-actions"><ProjectLinks project={project} /></div>
       </div>
     </Dialog>

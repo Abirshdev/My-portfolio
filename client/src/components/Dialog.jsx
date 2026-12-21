@@ -1,22 +1,37 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import Icon from './Icon';
 
-export default function Dialog({ label, onClose, children, className }) {
+function containFocus(event) {
+  if (event.key !== 'Tab' || event.defaultPrevented) return;
+  const candidates = event.currentTarget.querySelectorAll(
+    'button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), [tabindex="0"]'
+  );
+  const stops = [...candidates].filter(item => item.tabIndex >= 0 && item.getClientRects().length);
+  const first = stops[0];
+  const last = stops.at(-1);
+  if (event.shiftKey ? event.target === first : event.target === last) {
+    event.preventDefault();
+    (event.shiftKey ? last : first)?.focus();
+  }
+}
+
+export default function Dialog({ label, open = true, onClose, children, className }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
+    if (!open) return;
     const dialog = ref.current;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
-    dialog.querySelector('input')?.focus();
+    dialog.querySelector('input')?.focus({ preventScroll: true });
     return () => {
       dialog.close();
       document.body.style.overflow = previous;
     };
-  }, []);
+  }, [open]);
 
   return (
-    <dialog ref={ref} className={className} aria-label={label}
+    <dialog ref={ref} className={className} aria-label={label} onKeyDown={containFocus}
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === ref.current) onClose(); }}>
       <div className="dialog-inner">

@@ -1,6 +1,13 @@
 import React from 'react';
 
 const paths = {
+  mail: 'M3 5h18v14H3zM3 5l9 8 9-8',
+  send: 'M2 9 22 2l-7 20-4-9-9-4Zm9 4L22 2',
+  terminal: 'M4 5l7 7-7 7m9 0h7',
+  enter: 'M20 5v10H5m5-5-5 5 5 5',
+  copy: 'M9 9h11v12H9zM5 16H3V3h11v2',
+  star: 'm12 2 3 6.4 7 1-5 5 1 7-6-3.3-6 3.3 1-7-5-5 7-1Z',
+  branch: 'M6 3v13m0 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5Zm0-2c7 0 12-2 12-6m0 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 1 0 0 5Z',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   external: 'M6 18 18 6M6 6h12v12',
   down: 'M12 3v17m-6-6 6 6 6-6',

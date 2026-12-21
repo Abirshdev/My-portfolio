@@ -2,12 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import Dialog from './Dialog';
 import Icon from './Icon';
 
-export default function CommandPalette({ sections, projects, view, onClose, onProject, onView, onJump }) {
+export default function CommandPalette({ sections, projects, view, onClose, onProject, onView, onJump, onTerminal }) {
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
   const list = useRef(null);
   const commands = [
     ...sections.map(([id, label]) => ({ label, group: 'Section', run: () => onJump(id) })),
+    { label: 'Open portfolio terminal', group: 'CLI', run: onTerminal },
     { label: view === 'grid' ? 'Switch skills to 3D orbit' : 'Switch skills to 2D grid',
       group: 'View', run: () => onView(view === 'grid' ? 'orbit' : 'grid') },
     ...projects.map(project => ({ label: project.name, group: 'Project', run: () => onProject(project) })),
