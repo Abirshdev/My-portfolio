@@ -1,49 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { use3DTilt } from '../utils/use3DTilt';
 import { getApiUrl } from '../utils/api';
 
-function BlogCard({ post, index }) {
-  const tiltRef = use3DTilt(8);
-
-  const getGradient = (i) => {
-    if (i === 0) return 'linear-gradient(135deg, #d4af37, #b8860b)';
-    if (i === 1) return 'linear-gradient(135deg, #e5a93c, #996515)';
-    return 'linear-gradient(135deg, #f59e0b, #78520a)';
-  };
-
-  const getIcon = (i) => {
-    if (i === 0) {
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" style={{ width: '36px', height: '36px' }}>
-          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-        </svg>
-      );
-    }
-    if (i === 1) {
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" style={{ width: '36px', height: '36px' }}>
-          <rect x="5" y="2" width="14" height="20" rx="2" />
-          <line x1="9" y1="7" x2="15" y2="7" />
-          <line x1="9" y1="11" x2="15" y2="11" />
-          <line x1="9" y1="15" x2="12" y2="15" />
-        </svg>
-      );
-    }
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" style={{ width: '36px', height: '36px' }}>
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 8v4l3 3" />
-      </svg>
-    );
-  };
-
+function BlogCard({ post }) {
   return (
-    <div ref={tiltRef} className="blog-card">
-      <div className="blog-img-wrap">
-        <div className="blog-img-placeholder" style={{ background: getGradient(index) }}>
-          {getIcon(index)}
-        </div>
-      </div>
+    <div className="blog-card">
       <div className="blog-content">
         <span className="blog-tag">{post.category}</span>
         <h3>{post.title}</h3>
@@ -106,8 +66,8 @@ export default function Blog() {
         </div>
 
         <div className="blog-grid">
-          {posts.map((post, i) => (
-            <BlogCard key={post.id} post={post} index={i} />
+          {posts.map(post => (
+            <BlogCard key={post.id} post={post} />
           ))}
         </div>
       </div>

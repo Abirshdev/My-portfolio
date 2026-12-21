@@ -1,0 +1,54 @@
+.work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 325px), 1fr)); gap: 1.4rem; }
+.work-card, .detail-copy { display: flex; flex-direction: column; }
+.work-card {
+  isolation: isolate;
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .35s ease-out, border-color var(--transition), box-shadow var(--transition);
+  animation: enter .3s ease;
+}
+.work-card:hover, .work-card:focus-within { border-color: var(--line); box-shadow: var(--shadow-lg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-card:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+    transition: transform .14s ease-out, border-color var(--transition);
+  }
+  .work-card:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--spot-x) var(--spot-y), #e9b44627, transparent);
+  }
+}
+.project-art { aspect-ratio: 1.86; width: 100%; overflow: hidden; background: var(--bg-3); }
+.project-art img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.graphic { display: grid; place-items: center; color: #f5ce88; }
+.graphic svg { width: 30%; overflow: visible; }
+.pulse { background: radial-gradient(ellipse at center, #523b24, #211a17); }
+.grove { background: radial-gradient(ellipse at center, #365348, #13211b); color: #deebc1; }
+.amber { background: radial-gradient(ellipse at center, #46414f, #211e29); }
+.work-copy { display: flex; flex-direction: column; flex: 1; padding: 1.45rem; }
+.work-copy .eyebrow { font-size: .69rem; }
+.work-copy h3 button { display: flex; text-align: left; justify-content: space-between; align-items: start; width: 100%; gap: .6rem; font-size: 1.35rem; margin: .7rem 0; letter-spacing: -.03em; }
+.work-copy h3 button::after { position: absolute; content: ''; inset: 0; }
+.work-copy h3 svg { margin-top: .2rem; color: var(--primary); }
+.work-copy p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: var(--text-2); margin-bottom: 1.1rem; font-size: .94rem; }
+.tags, .work-actions { display: flex; flex-wrap: wrap; gap: .42rem; }
+.work-copy .tags { margin-top: auto; }
+.work-actions:not(:empty) { margin-top: 1.35rem; padding-top: .6rem; border-top: 1px solid var(--border); gap: 1.4rem; }
+.work-actions a, .retry { color: var(--primary); font-size: .92rem; font-weight: 600; position: relative; min-height: 40px; gap: .28rem; }
+.work-actions a:hover, .retry:hover { text-decoration: underline; text-underline-offset: .25em; }
+.project-dialog .project-art { max-height: 32dvh; }
+.project-dialog .graphic svg { width: min(28%, 18dvh); }
+.detail-copy { padding: clamp(1.4rem, 4vw, 2rem); }
+.project-dialog .detail-copy h2 { font-size: clamp(1.75rem, 4vw, 2.35rem); }
+.detail-copy p { margin-block: 1rem; color: var(--text-2); }
+@media (max-width: 620px) {
+  .work-copy { padding: 1.25rem; }
+  .work-grid { grid-template-columns: 1fr; }
+}

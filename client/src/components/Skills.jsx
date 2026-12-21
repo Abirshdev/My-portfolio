@@ -1,126 +1,123 @@
-import React from 'react';
-import { use3DTilt } from '../utils/use3DTilt';
+import React, { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { skills, projectsForSkill } from '../data/skills';
+import { useInView, useReducedMotion } from '../utils/useMotion';
+import Icon from './Icon';
+import { supportsWebGL } from '../utils/supportsWebGL';
+import '../styles/skills.css';
 
-function SkillCard({ iconColor, bgColor, svgPath, name }) {
-  const tiltRef = use3DTilt(12);
+const SkillsOrbit = lazy(() => import('./3d/SkillsOrbit'));
+const categories = [...new Set(skills.map(item => item.category))];
 
+class OrbitBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { this.props.onFailure(); }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
+function SkillGrid({ bindings }) {
   return (
-    <div ref={tiltRef} className="skill-card">
-      <div
-        className="skill-icon"
-        style={{ color: iconColor, ...(bgColor ? { background: bgColor, borderRadius: '6px' } : {}) }}
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d={svgPath} />
-        </svg>
-      </div>
-      <span>{name}</span>
+    <div className="skill-grid">
+      {categories.map(category => (
+        <div key={category}>
+          <h3>{category}</h3>
+          <div>{skills.map((skill, i) => skill.category === category && (
+            <button key={skill.name} {...bindings(i)}>{skill.name}</button>
+          ))}</div>
+        </div>
+      ))}
     </div>
   );
 }
 
-export default function Skills() {
-  const skillBars = [
-    { name: 'JavaScript / TypeScript', pct: 90 },
-    { name: 'React / Vue.js', pct: 85 },
-    { name: 'Node.js / Express', pct: 88 },
-    { name: 'MongoDB / Database', pct: 82 },
-    { name: 'HTML5 / CSS3', pct: 95 },
-    { name: 'Python', pct: 70 },
-  ];
+export default function Skills({ projects, onProject, view, onView }) {
+  const region = useRef(null);
+  const near = useInView(region, '260px');
+  const visible = useInView(region);
+  const reduced = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [selected, setSelected] = useState(0);
+  const [preview, setPreview] = useState(null);
+  const [focused, setFocused] = useState(null);
+  const orbit = view === 'orbit';
+  const active = preview ?? focused ?? selected;
+  const skill = skills[active];
+  const related = projectsForSkill(skill, projects);
+  const fail = useCallback(() => {
+    setFailed(true);
+    setReady(false);
+    setPreview(null);
+    setFocused(null);
+    onView('grid');
+  }, [onView]);
 
-  const techCards = [
-    {
-      name: 'HTML5',
-      iconColor: '#e34f26',
-      svgPath: 'M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z'
-    },
-    {
-      name: 'CSS3',
-      iconColor: '#1572b6',
-      svgPath: 'M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z'
-    },
-    {
-      name: 'JavaScript',
-      iconColor: '#f7df1e',
-      bgColor: '#323330',
-      svgPath: 'M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z'
-    },
-    {
-      name: 'React',
-      iconColor: '#61dafb',
-      svgPath: 'M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38a2.167 2.167 0 0 0-1.096-.278zm-.005 1.09c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44a23.476 23.476 0 0 0-3.107-.534A23.892 23.892 0 0 0 12 9.585a23.462 23.462 0 0 0-2.342-2.312c1.026-.87 2.043-1.51 2.944-1.86.5-.193.963-.29 1.382-.29zm-9.74.983c1.026-.87 2.043-1.51 2.944-1.86.5-.193.963-.29 1.382-.29.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44a23.476 23.476 0 0 0-3.107-.534A23.892 23.892 0 0 0 3.12 9.585zm2.22 6.47c-.666-.382-.955-1.835-.73-3.704.054-.46.142-.945.25-1.44a23.476 23.476 0 0 0 3.107.534A23.892 23.892 0 0 0 12 14.423a23.462 23.462 0 0 0 2.342 2.312c-1.026.87-2.043 1.51-2.944 1.86-.5.193-.963.29-1.382.29-.225 0-.406-.044-.558-.127z'
-    },
-    {
-      name: 'Node.js',
-      iconColor: '#339933',
-      svgPath: 'M11.998 24c-.321 0-.641-.084-.922-.247l-2.936-1.737c-.438-.245-.224-.332-.08-.383.585-.203.703-.25 1.328-.605.065-.037.151-.023.218.017l2.256 1.339c.082.045.198.045.275 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.19-.137-.24l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.075 6.68c-.084.05-.139.142-.139.241v10.15c0 .097.055.189.137.236l2.409 1.391c1.307.654 2.108-.116 2.108-.891V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.111.255.253v10.021c0 1.745-.95 2.745-2.604 2.745-.508 0-.909 0-2.026-.551L2.28 18.675c-.57-.329-.922-.943-.922-1.604V6.921c0-.661.352-1.275.922-1.603l8.795-5.082c.557-.315 1.296-.315 1.848 0l8.794 5.082c.57.329.924.943.924 1.603v10.15c0 .661-.354 1.275-.924 1.604l-8.794 5.076c-.282.164-.6.247-.925.247z'
-    },
-    {
-      name: 'MongoDB',
-      iconColor: '#47a248',
-      svgPath: 'M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0 1 11.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 0 0 3.639-8.464c.01-.814-.103-1.662-.197-2.218z'
-    },
-    {
-      name: 'Vue.js',
-      iconColor: '#4fc08d',
-      svgPath: 'M24 1.61h-9.94L12 5.16 9.94 1.61H0L12 22.39 24 1.61z'
-    },
-    {
-      name: 'Git',
-      iconColor: '#f05032',
-      svgPath: 'M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187'
-    },
-    {
-      name: 'Python',
-      iconColor: '#3776ab',
-      svgPath: 'M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.963 3.403 5.963h2.031v-2.867s-.109-3.402 3.35-3.402h5.769s3.24.052 3.24-3.131V3.129S18.28 0 11.914 0zm-3.21 1.809a1.039 1.039 0 1 1 0 2.078 1.039 1.039 0 0 1 0-2.078zM24 12.031c0-6.18-3.403-5.963-3.403-5.963h-2.031v2.867s.109 3.402-3.35 3.402H9.447s-3.24-.052-3.24 3.131v5.273S5.72 24 12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752H11.98v-.826h8.121S24 18.211 24 12.031zm-8.804 10.16a1.039 1.039 0 1 1 0-2.078 1.039 1.039 0 0 1 0 2.078z'
-    },
-    {
-      name: 'Figma',
-      iconColor: '#f24e1e',
-      svgPath: 'M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.354-3.019-3.019-3.019h-3.117V7.51z'
-    }
-  ];
+  useEffect(() => {
+    if (!orbit || !near || ready) return;
+    if (!supportsWebGL(document.createElement('canvas'))) return fail();
+    setFailed(false);
+    setReady(true);
+  }, [near, orbit, ready, fail]);
+
+  useEffect(() => {
+    setPreview(null);
+    setFocused(null);
+  }, [view]);
+
+  function bindings(i) {
+    return {
+      type: 'button',
+      'aria-pressed': selected === i,
+      'aria-controls': 'skill-info',
+      'data-highlight': active === i,
+      onPointerEnter: event => { if (event.pointerType === 'mouse') setPreview(i); },
+      onPointerLeave: () => setPreview(null),
+      onFocus: () => setFocused(i),
+      onBlur: () => setFocused(null),
+      onClick: () => setSelected(i),
+    };
+  }
 
   return (
-    <section id="skills" className="skills reveal visible">
+    <section id="skills" ref={region} aria-labelledby="skills-title">
       <div className="container">
-        <div className="section-header">
-          <span className="section-tag">Expertise</span>
-          <h2 className="section-title">Skills & Technologies</h2>
+        <div className="section-heading">
+          <div><span className="eyebrow">02 / Toolkit</span><h2 id="skills-title">Skills & technologies</h2></div>
+          <div className="switcher" role="group" aria-label="Skills display">
+            <button aria-pressed={orbit} onClick={() => onView('orbit')}>
+              <Icon name="orbit" />3D Orbit
+            </button>
+            <button aria-pressed={!orbit} onClick={() => onView('grid')}><Icon name="grid" />2D Grid</button>
+          </div>
         </div>
-
-        <div className="skills-layout">
-          <div className="skill-bars-col">
-            <h3 className="skills-col-title">Proficiency</h3>
-            {skillBars.map((bar, i) => (
-              <div key={i} className="skill-bar-item">
-                <div className="skill-bar-header">
-                  <span>{bar.name}</span>
-                  <span className="skill-pct">{bar.pct}%</span>
-                </div>
-                <div className="skill-bar-track">
-                  <div className="skill-bar-fill" style={{ width: `${bar.pct}%` }}></div>
-                </div>
+        {failed && !orbit && <p className="fallback-note" role="status">3D is unavailable here. All skills are available in the grid.</p>}
+        <div className="skill-explorer">
+          {orbit ? (
+            <div className="orbit-wrap">
+              <OrbitBoundary onFailure={fail}>
+                <Suspense fallback={<p role="status">Loading the orbit…</p>}>
+                  {ready && <SkillsOrbit active={active} bindings={bindings} reduced={reduced}
+                    onFailure={fail} rotating={visible && !paused && !reduced && preview === null && focused === null} />}
+                </Suspense>
+              </OrbitBoundary>
+              <div className="orbit-caption">
+                <span>Drag to rotate · Select a skill</span>
+                {!reduced && <button onClick={() => setPaused(value => !value)}>
+                  <Icon name={paused ? 'play' : 'pause'} size={15} />{paused ? 'Resume' : 'Pause'}
+                </button>}
               </div>
-            ))}
-          </div>
-
-          <div className="skill-cards-col">
-            <h3 className="skills-col-title">Technologies</h3>
-            <div className="skills-grid">
-              {techCards.map((tech, i) => (
-                <SkillCard
-                  key={i}
-                  name={tech.name}
-                  iconColor={tech.iconColor}
-                  bgColor={tech.bgColor}
-                  svgPath={tech.svgPath}
-                />
-              ))}
             </div>
-          </div>
+          ) : <SkillGrid bindings={bindings} />}
+          <aside id="skill-info" aria-label="Skill details" aria-live="polite" aria-atomic="true">
+            <span className="eyebrow">{skill.category}</span>
+            <h3>{skill.name}</h3>
+            <div className="rating">Proficiency <strong>{skill.rating ? skill.rating + '%' : 'Not rated'}</strong></div>
+            <div className="meter" aria-hidden="true">{skill.rating && <span style={{ width: skill.rating + '%' }} />}</div>
+            <h4>Projects using {skill.name}</h4>
+            {related.map(p => <button key={p.name} onClick={() => onProject(p)}>{p.name}<Icon name="external" /></button>)}
+            {!related.length && <p>No projects tagged with this skill yet.</p>}
+          </aside>
         </div>
       </div>
     </section>

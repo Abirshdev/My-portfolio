@@ -12,7 +12,7 @@ export default function About() {
         <div className="about-content">
           <div className="about-image-wrap">
             <img
-              src="/profile.jpg"
+              src="/profile.jpg" srcSet="/portrait-480.webp 480w, /portrait-880.webp 880w" sizes="340px"
               alt="Abirham Demilew"
               className="about-img"
               loading="lazy"
