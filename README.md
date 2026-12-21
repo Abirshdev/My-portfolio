@@ -1,6 +1,8 @@
 # Abirham Demilew — Portfolio Rebuild (React + Node.js + Express + Supabase)
 
-Modernized, full-stack implementation of [Abirham Demilew's Portfolio](https://my-portfolio-5amg.onrender.com). Rebuilt from vanilla static files into a robust, scalable architecture powered by **React 18 + Vite**, **Node.js + Express**, and **Supabase (PostgreSQL)** while preserving 100% of the original identity, colors, design, and 3D interactions.
+**[Live demo · Abirham Demilew’s portfolio](https://my-portfolio-six-gamma-8btnj3emjj.vercel.app/)**
+
+Explore projects, the 3D skills orbit and the interactive terminal. The portfolio uses React 18, Vite, Express and Supabase.
 
 ---
 
