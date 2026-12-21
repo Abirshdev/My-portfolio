@@ -1,0 +1,81 @@
+[
+  {
+    "id": "1",
+    "name": "Smart Hospital Queue Management",
+    "category": "fullstack",
+    "description": "Real-time hospital queue system for Ethiopian healthcare. Features queue tracking, department management, doctor/admin dashboards, and SMS notifications.",
+    "live_url": "https://shqms.vercel.app",
+    "github_url": "https://github.com/Abirshdev/SHQMS",
+    "tags": [
+      "MongoDB",
+      "Express.js",
+      "React",
+      "Node.js",
+      "Socket.IO"
+    ],
+    "image_url": null,
+    "is_featured": true
+  },
+  {
+    "id": "2",
+    "name": "Campus PC Entry & Exit Monitoring",
+    "category": "fullstack",
+    "description": "MERN stack app for managing PC entry/exit at Bahir Dar University. Admin auth, student registration, and real-time tracking.",
+    "live_url": "https://campuspcsystem.onrender.com",
+    "github_url": "https://github.com/Abirshdev/CampusPCSystem",
+    "tags": [
+      "MongoDB",
+      "Express.js",
+      "Node.js",
+      "JavaScript"
+    ],
+    "image_url": "/campuspc.jpg",
+    "is_featured": true
+  },
+  {
+    "id": "3",
+    "name": "Smart Grocery",
+    "category": "fullstack",
+    "description": "An intelligent grocery shopping app that helps users manage shopping lists, track items, and streamline their grocery experience with a clean modern UI.",
+    "live_url": "https://smart-grocery-phi.vercel.app/",
+    "github_url": "https://github.com/Abirshdev/SmartGrocery",
+    "tags": [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Vercel"
+    ],
+    "image_url": null,
+    "is_featured": true
+  },
+  {
+    "id": "4",
+    "name": "E-Commerce Platform",
+    "category": "fullstack",
+    "description": "A full-featured online shopping platform with cart, checkout, and payment integration.",
+    "live_url": "#",
+    "github_url": null,
+    "tags": [
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "image_url": null,
+    "is_featured": false
+  },
+  {
+    "id": "5",
+    "name": "Task Management App",
+    "category": "fullstack",
+    "description": "Collaborative task management tool with real-time updates and team features.",
+    "live_url": "#",
+    "github_url": null,
+    "tags": [
+      "Vue.js",
+      "Firebase",
+      "CSS3"
+    ],
+    "image_url": null,
+    "is_featured": false
+  }
+]

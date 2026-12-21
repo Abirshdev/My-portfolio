@@ -1,39 +1,40 @@
-import { useRef, useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
-export function use3DTilt(strength = 10) {
+export function use3DTilt(strength = 4) {
   const ref = useRef(null);
-
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const handleMouseMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / (rect.width / 2);
-      const dy = (e.clientY - cy) / (rect.height / 2);
-      const rotY = dx * strength;
-      const rotX = -dy * strength;
-      el.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(8px)`;
-    };
-
-    const handleMouseLeave = () => {
-      el.style.transform = '';
-      el.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
-      setTimeout(() => {
-        if (el) el.style.transition = '';
-      }, 500);
-    };
-
-    el.addEventListener('mousemove', handleMouseMove);
-    el.addEventListener('mouseleave', handleMouseLeave);
-
+    const element = ref.current;
+    const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let frame;
+    function reset() {
+      cancelAnimationFrame(frame);
+      element.style.removeProperty('--rx');
+      element.style.removeProperty('--ry');
+      element.style.removeProperty('--spot-x');
+      element.style.removeProperty('--spot-y');
+    }
+    function move(event) {
+      if (!motion.matches || event.pointerType === 'touch') return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = element.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        element.style.setProperty('--rx', (0.5 - y) * strength * 2 + 'deg');
+        element.style.setProperty('--ry', (x - 0.5) * strength * 2 + 'deg');
+        element.style.setProperty('--spot-x', x * 100 + '%');
+        element.style.setProperty('--spot-y', y * 100 + '%');
+      });
+    }
+    element.addEventListener('pointermove', move);
+    element.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
     return () => {
-      el.removeEventListener('mousemove', handleMouseMove);
-      el.removeEventListener('mouseleave', handleMouseLeave);
+      reset();
+      element.removeEventListener('pointermove', move);
+      element.removeEventListener('pointerleave', reset);
+      motion.removeEventListener('change', reset);
     };
-  }, [strength]);
-
+  }, []);
   return ref;
 }

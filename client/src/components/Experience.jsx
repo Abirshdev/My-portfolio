@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { getApiUrl } from '../utils/api';
-import { use3DTilt } from '../utils/use3DTilt';
 
 const DEFAULT_EXPERIENCES = [
   {
@@ -32,12 +31,10 @@ const DEFAULT_EXPERIENCES = [
   }
 ];
 
-function ExperienceItem({ exp, index }) {
-  const tiltRef = use3DTilt(6);
+function ExperienceItem({ exp }) {
 
   return (
     <div
-      ref={tiltRef}
       className="exp-card"
       style={{
         background: 'var(--surface)',
@@ -102,7 +99,7 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="experience reveal visible" style={{ background: 'var(--bg-2)', padding: '5rem 0' }}>
+    <section id="experience" className="experience reveal visible" style={{ background: 'var(--bg-2)' }}>
       <div className="container">
         <div className="section-header">
           <span className="section-tag">Career Path</span>
@@ -111,7 +108,7 @@ export default function Experience() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '850px', margin: '0 auto' }}>
           {experiences.map((exp, i) => (
-            <ExperienceItem key={exp.id || i} exp={exp} index={i} />
+            <ExperienceItem key={exp.id || i} exp={exp} />
           ))}
         </div>
       </div>

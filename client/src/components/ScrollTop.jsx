@@ -8,17 +8,19 @@ export default function ScrollTop() {
       setVisible(window.scrollY > 400);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   return (
     <button
       className={`scroll-top ${visible ? 'visible' : ''}`}
+      hidden={!visible}
       id="scrollTop"
       aria-label="Scroll to top"
       onClick={scrollToTop}

@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { use3DTilt } from '../utils/use3DTilt';
 import { getApiUrl } from '../utils/api';
 
 function TestimonialCard({ item }) {
-  const tiltRef = use3DTilt(8);
 
   return (
-    <div ref={tiltRef} className="testimonial-card">
+    <div className="testimonial-card">
       <div className="testimonial-stars">
         {'★'.repeat(item.rating || 5)}
       </div>

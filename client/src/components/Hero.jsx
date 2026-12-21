@@ -1,200 +1,57 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
+import Icon from './Icon';
+import StarField from './StarField';
+import SocialLinks from './SocialLinks';
+import '../styles/hero.css';
 
-const ROLES = [
-  'Full Stack Developer',
-  'MERN Stack Engineer',
-  'UI/UX Enthusiast',
-  'Problem Solver',
-  'Open Source Contributor'
-];
-
-export default function Hero({ visitorCount = 0 }) {
-  const [roleText, setRoleText] = useState('');
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const profileRef = useRef(null);
-
-  // Typewriter effect
-  useEffect(() => {
-    const current = ROLES[roleIndex];
-    let timeout;
-
-    if (isDeleting) {
-      if (charIndex > 0) {
-        timeout = setTimeout(() => {
-          setRoleText(current.slice(0, charIndex - 1));
-          setCharIndex(c => c - 1);
-        }, 60);
-      } else {
-        setIsDeleting(false);
-        setRoleIndex(r => (r + 1) % ROLES.length);
-        timeout = setTimeout(() => {}, 400);
-      }
-    } else {
-      if (charIndex < current.length) {
-        timeout = setTimeout(() => {
-          setRoleText(current.slice(0, charIndex + 1));
-          setCharIndex(c => c + 1);
-        }, 100);
-      } else {
-        timeout = setTimeout(() => {
-          setIsDeleting(true);
-        }, 2000);
-      }
-    }
-
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, roleIndex]);
-
-  // 3D Profile tilt
-  useEffect(() => {
-    const wrap = profileRef.current;
-    if (!wrap) return;
-
-    const handleMouseMove = (e) => {
-      const rect = wrap.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / (rect.width / 2);
-      const dy = (e.clientY - cy) / (rect.height / 2);
-      wrap.style.transform = `perspective(600px) rotateX(${-dy * 12}deg) rotateY(${dx * 12}deg) scale(1.04)`;
-    };
-
-    const handleMouseLeave = () => {
-      wrap.style.transform = '';
-      wrap.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
-      setTimeout(() => {
-        if (wrap) wrap.style.transition = '';
-      }, 600);
-    };
-
-    wrap.addEventListener('mousemove', handleMouseMove);
-    wrap.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      wrap.removeEventListener('mousemove', handleMouseMove);
-      wrap.removeEventListener('mouseleave', handleMouseLeave);
-    };
-  }, []);
-
+function Portrait() {
   return (
-    <section id="home" className="hero">
-      <div className="hero-bg-shapes">
-        <div className="shape shape-1"></div>
-        <div className="shape shape-2"></div>
-        <div className="shape shape-3"></div>
-      </div>
+    <div className="portrait">
+      <svg className="orbital-art" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        <g stroke="currentColor" strokeWidth=".8">
+          <circle cx="250" cy="250" r="219" opacity=".42" />
+          <circle cx="250" cy="250" r="238" strokeDasharray="1 8" opacity=".72" />
+          <circle cx="250" cy="250" r="193" opacity=".75" />
+          <ellipse cx="250" cy="250" rx="287" ry="84" transform="rotate(-29 250 250)" opacity=".64" />
+          <path d="M250 4v18m0 456v18M4 250h18m456 0h18" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="139" cy="61" r="4" /><circle cx="447" cy="346" r="3" />
+          <circle cx="474" cy="82" r="5" /><circle cx="41" cy="315" r="5" />
+          <path d="M397 45q0 26 23 26-23 0-23 26 0-26-23-26 23 0 23-26M99 378q0 19 18 19-18 0-18 19 0-19-18-19 18 0 18-19" />
+        </g>
+      </svg>
+      <picture>
+        <source type="image/webp" srcSet="/portrait-480.webp 480w, /portrait-880.webp 880w"
+          sizes="(max-width: 720px) 55vw, 400px" />
+        <img src="/profile.jpg" width="880" height="813" alt="Abirham Demilew" fetchpriority="high" />
+      </picture>
+      <div className="availability"><span />Available for work</div>
+    </div>
+  );
+}
 
-      {/* 3D Rotating Tech Cube */}
-      <div className="tech-cube-wrap" aria-hidden="true">
-        <div className="tech-cube">
-          <div className="cube-face front">JS</div>
-          <div className="cube-face back">NODE</div>
-          <div className="cube-face left">MONGO</div>
-          <div className="cube-face right">EXPRESS</div>
-          <div className="cube-face top">REACT</div>
-          <div className="cube-face bottom">VUE</div>
-        </div>
-      </div>
-
-      <div className="container">
-        <div className="hero-content">
-          <div className="profile-image-container" ref={profileRef}>
-            <div className="profile-ring"></div>
-            <img
-              src="/profile.jpg"
-              alt="Abirham Demilew"
-              className="profile-image"
-              width="220"
-              height="220"
-            />
-            <div className="online-badge">
-              <span className="online-dot"></span>
-              Available for work
-            </div>
-          </div>
-
-          <div className="hero-text">
-            <span className="hero-greeting">Hello, I'm</span>
-            <h1 className="hero-title">
-              Abirham <span className="highlight">Demilew</span>
-            </h1>
-
-            <div className="hero-roles">
-              <span className="role-text" id="roleText">{roleText}</span>
-              <span className="cursor-blink">|</span>
-            </div>
-
-            <p className="hero-description">
-              I build scalable web applications and bring ideas to life through clean code, intuitive design, and modern technologies.
-            </p>
-
-            <div className="hero-stats">
-              <div className="stat">
-                <span className="stat-num">5+</span>
-                <span className="stat-label">Projects</span>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat">
-                <span className="stat-num">{visitorCount > 0 ? visitorCount : '24+'}</span>
-                <span className="stat-label">Visitors</span>
-              </div>
-              <div className="stat-divider"></div>
-              <div className="stat">
-                <span className="stat-num">3+</span>
-                <span className="stat-label">Years Exp.</span>
-              </div>
-            </div>
-
-            <div className="hero-buttons">
-              <a
-                href="#projects"
-                className="btn btn-primary"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-              >
-                View My Work
-              </a>
-              <a
-                href="#contact"
-                className="btn btn-secondary"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-              >
-                Get In Touch
-              </a>
-              <a href="/Abirsh CV.pdf" download="Abirsh_CV.pdf" className="btn btn-cv">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                Download CV
-              </a>
-            </div>
+export default function Hero() {
+  return (
+    <section id="home" aria-labelledby="hero-title">
+      <StarField />
+      <div className="container hero-layout">
+        <div className="intro">
+          <span className="eyebrow"><i />Full Stack Developer</span>
+          <h1 id="hero-title">Abirham<br /><em>Demilew</em><span>.</span></h1>
+          <p>I build full-stack web apps with React and Node.js, from real-time hospital queues to campus access systems.</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#projects">View projects <Icon name="arrow" /></a>
+            <a className="btn btn-outline" href="/Abirsh CV.pdf" download="Abirsh_CV.pdf">Download CV <Icon name="download" /></a>
           </div>
         </div>
+        <Portrait />
+        <div className="hero-foot">
+          <SocialLinks />
+          <span><Icon name="pin" size={16} />Bahir Dar, Ethiopia</span>
+        </div>
       </div>
-
-      <a
-        href="#about"
-        className="scroll-down-arrow"
-        aria-label="Scroll down"
-        onClick={(e) => {
-          e.preventDefault();
-          document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </a>
+      <a className="scroll-cue" href="#projects" aria-label="Scroll to projects"><Icon name="down" size={19} /></a>
     </section>
   );
 }

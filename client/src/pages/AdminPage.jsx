@@ -11,9 +11,13 @@ import NavigationPanel from '../components/admin/NavigationPanel';
 import ExperiencePanel from '../components/admin/ExperiencePanel';
 import SystemPanel from '../components/admin/SystemPanel';
 import { getApiUrl } from '../utils/api';
-import '../styles/admin.css';
+import adminStyles from '../styles/admin.css?inline';
 
 export default function AdminPage() {
+  return <><style>{adminStyles}</style><Dashboard /></>;
+}
+
+function Dashboard() {
   const [user, setUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('adm_user')) || null;

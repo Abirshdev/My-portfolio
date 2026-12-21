@@ -7,7 +7,6 @@
 import { getApiUrl } from './api';
 
 const SESSION_KEY = 'pf_session_id';
-const LAST_VISIT_KEY = 'pf_last_visit';
 
 export function getSessionId() {
   let id = sessionStorage.getItem(SESSION_KEY);
@@ -20,11 +19,6 @@ export function getSessionId() {
 
 export function initAnalytics() {
   const sessionId = getSessionId();
-  const lastVisit = parseInt(localStorage.getItem(LAST_VISIT_KEY) || '0', 10);
-  const now = Date.now();
-  const isNewVisit = (now - lastVisit) > 30 * 60 * 1000;
-  localStorage.setItem(LAST_VISIT_KEY, now.toString());
-
   // Log session
   fetch(getApiUrl('/api/analytics/session'), {
     method: 'POST',
@@ -59,10 +53,8 @@ export function initAnalytics() {
       });
     }, { threshold: 0.25 });
 
-    // Defer observing sections until DOM is rendered
-    setTimeout(() => {
-      document.querySelectorAll('section[id]').forEach(sec => observer.observe(sec));
-    }, 500);
+    document.querySelectorAll('section[id]').forEach(sec => observer.observe(sec));
+    return () => observer.disconnect();
   }
 }
 

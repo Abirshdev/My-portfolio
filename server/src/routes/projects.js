@@ -81,8 +81,8 @@ router.put('/:id', authenticate, authorizeRoles('admin', 'superadmin'), async (r
       live_url: live_url ?? null,
       github_url: github_url ?? null,
       tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()) : []),
-      image_url: image_url ?? null,
-      is_featured: Boolean(is_featured),
+      ...(image_url !== undefined && { image_url: image_url || null }),
+      ...(is_featured !== undefined && { is_featured: Boolean(is_featured) }),
       updated_at: new Date().toISOString()
     };
 

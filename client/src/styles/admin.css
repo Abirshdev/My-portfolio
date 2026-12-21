@@ -378,7 +378,7 @@ textarea { resize: vertical; }
 }
 
 /* ── PANELS ── */
-.panel { display: none; padding: 1.75rem 1.5rem; }
+.panel { padding: 1.75rem 1.5rem; }
 .panel.active { display: block; }
 
 .panel-header {
@@ -1004,4 +1004,3 @@ textarea { resize: vertical; }
 .cms-table tr:last-child td {
     border-bottom: none;
 }
-
