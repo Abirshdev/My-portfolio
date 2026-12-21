@@ -1,6 +1,6 @@
 # Abirham Demilew — Portfolio Rebuild (React + Node.js + Express + Supabase)
 
-**[Live demo · Abirham Demilew’s portfolio](https://my-portfolio-six-gamma-8btnj3emjj.vercel.app/)**
+**[Abirshdev Portfolio](https://abirshdev-portfolio.vercel.app/)** · Live demo
 
 Explore projects, the 3D skills orbit and the interactive terminal. The portfolio uses React 18, Vite, Express and Supabase.
 
