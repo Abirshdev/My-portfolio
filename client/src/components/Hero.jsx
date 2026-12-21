@@ -1,6 +1,7 @@
 import React from 'react';
 import { useProfile } from '../data/profile';
 import Icon from './Icon';
+import PortraitPhoto from './PortraitPhoto';
 import StarField from './StarField';
 import SocialLinks from './SocialLinks';
 import '../styles/hero.css';
@@ -22,11 +23,7 @@ export function Portrait({ name }) {
           <path d="M397 45q0 26 23 26-23 0-23 26 0-26-23-26 23 0 23-26M99 378q0 19 18 19-18 0-18 19 0-19-18-19 18 0 18-19" />
         </g>
       </svg>
-      <picture>
-        <source type="image/webp" srcSet="/portrait-480.webp 480w, /portrait-880.webp 880w"
-          sizes="(max-width: 720px) 55vw, 400px" />
-        <img src="/profile.jpg" width="880" height="813" alt={name} fetchpriority="high" />
-      </picture>
+      <PortraitPhoto name={name} />
       <div className="availability"><span />Available for work</div>
     </div>
   );

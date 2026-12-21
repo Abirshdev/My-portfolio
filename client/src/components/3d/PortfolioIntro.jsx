@@ -2,6 +2,7 @@ import React, { Component, lazy, Suspense, useCallback, useEffect, useState } fr
 import { useProfile } from '../../data/profile';
 import { supportsWebGL } from '../../utils/supportsWebGL';
 import Dialog from '../Dialog';
+import PortraitPhoto from '../PortraitPhoto';
 import { durationMs, loadLimitMs } from './introPlayback';
 import './portfolio-intro.css';
 
@@ -18,6 +19,7 @@ export default function PortfolioIntro({ onFinish }) {
   const profile = useProfile();
   const [first, ...family] = profile.name.split(/\s+/);
   const [phase, setPhase] = useState('checking');
+  const [photo, setPhoto] = useState(null);
   const ready = useCallback(() => setPhase('playing'), []);
 
   useEffect(() => {
@@ -35,12 +37,13 @@ export default function PortfolioIntro({ onFinish }) {
     <Dialog label="Portfolio introduction" className="portfolio-intro" onClose={onFinish}
       dismissText="Skip intro" initialFocus=".dismiss">
       <div className="intro-sequence" data-phase={phase} style={{ '--duration': durationMs + 'ms' }}>
-        <div className="intro-stage" aria-hidden="true">
-          {phase !== 'playing' && <img className="intro-mark" width="88" height="88" src="/mark.svg" alt="" />}
+        <div className="intro-stage">
+          <PortraitPhoto name={profile.name} onError={onFinish}
+            onLoad={({ currentTarget }) => setPhoto(currentTarget.currentSrc || currentTarget.src)} />
           {phase !== 'checking' && (
             <SceneBoundary onFailure={onFinish}>
               <Suspense fallback={null}>
-                <IntroScene onReady={ready} onFailure={onFinish} />
+                <IntroScene photo={photo} onReady={ready} onFailure={onFinish} />
               </Suspense>
             </SceneBoundary>
           )}

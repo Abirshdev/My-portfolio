@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { projectsForSkill, skills } from '../src/data/skills.js';
 import { availableFilters } from '../src/data/projectFilters.js';
-import { shouldPlayIntro, introPose, durationMs } from '../src/components/3d/introPlayback.js';
+import { shouldPlayIntro, introPose, durationMs, portraitCrop } from '../src/components/3d/introPlayback.js';
 import { supportsWebGL } from '../src/utils/supportsWebGL.js';
 
 const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'));
@@ -53,10 +53,21 @@ test('3D intro runs only on the main link and respects reduced motion and data s
   assert.equal(shouldPlayIntro('', false, true), false);
 });
 
-test('intro turns the emblem face forward and the animation stops at its last pose', () => {
+test('portrait stays square and inside the source image at either resolution', () => {
+  for (const [width, height] of [[480, 443], [880, 813]]) {
+    const { repeat: [w, h], offset: [x, y] } = portraitCrop(width, height);
+    assert.ok(Math.abs(w * width - h * height) < .001);
+    assert.ok(x >= 0 && x + w <= 1 && y >= 0 && y + h <= 1);
+    assert.ok(Math.abs(x + w / 2 - .47) < .001);
+    assert.ok(Math.abs(y + h / 2 - .525) < .001);
+  }
+});
+
+test('intro keeps the photo visible while turning to face forward and stops at its last pose', () => {
   const end = durationMs / 1000;
   assert.deepEqual(introPose(-1), introPose(0));
-  assert.ok(Math.abs(introPose(0).turn) > 1.3);
+  assert.ok(Math.abs(introPose(0).turn) < Math.PI / 4);
+  assert.ok(introPose(0).scale < introPose(end * .7).scale);
   assert.ok(Math.abs(introPose(end * .7).turn) < .2);
   assert.ok(introPose(end).glint > introPose(0).glint);
   assert.deepEqual(introPose(end + 2), introPose(end));

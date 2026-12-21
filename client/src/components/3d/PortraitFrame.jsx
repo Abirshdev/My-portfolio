@@ -1,39 +1,7 @@
-import React from 'react';
-import { Path, Shape } from 'three';
-
-// The open D and shared diagonal follow the portfolio's AD favicon.
-// The letters have actual depth, including the triangular counter in the A.
-function initials() {
-  const a = new Shape();
-  a.moveTo(-.75, -.43);
-  a.lineTo(-.345, .44);
-  a.lineTo(-.24, .44);
-  a.lineTo(.16, -.43);
-  a.lineTo(.025, -.43);
-  a.lineTo(-.07, -.216);
-  a.lineTo(-.515, -.216);
-  a.lineTo(-.61, -.43);
-  a.closePath();
-  const hole = new Path();
-  hole.moveTo(-.46, -.1);
-  hole.lineTo(-.125, -.1);
-  hole.lineTo(-.2925, .282);
-  hole.closePath();
-  a.holes.push(hole);
-
-  const d = new Shape();
-  d.moveTo(.006, .42);
-  d.lineTo(.23, .42);
-  d.bezierCurveTo(.84, .42, .854, -.335, .276, -.41);
-  d.lineTo(.222, -.295);
-  d.bezierCurveTo(.684, -.264, .68, .3, .23, .3);
-  d.lineTo(.061, .3);
-  d.closePath();
-  return [a, d];
-}
-
-const letters = initials();
-const bevel = { depth: .075, bevelThickness: .018, bevelSize: .014, bevelSegments: 3, curveSegments: 24 };
+import React, { useLayoutEffect } from 'react';
+import { useLoader } from '@react-three/fiber';
+import { SRGBColorSpace, TextureLoader } from 'three';
+import { portraitCrop } from './introPlayback';
 
 // Procedural studio reflections keep the metal responsive to the viewing
 // angle without loading an environment map or running a postprocessing pass.
@@ -79,13 +47,27 @@ function Gold({ uniforms }) {
 
 const ticks = new Float32Array(Array.from({ length: 96 }, (_, i) => {
   const angle = i * Math.PI / 48;
-  const inner = i % 8 === 0 ? .862 : .895;
+  const inner = i % 8 === 0 ? .918 : .933;
   const x = Math.cos(angle);
   const y = Math.sin(angle);
-  return [inner * x, inner * y, .104, .928 * x, .928 * y, .104];
+  return [inner * x, inner * y, .104, .963 * x, .963 * y, .104];
 }).flat());
 
-export default function Monogram({ uniforms }) {
+export default function PortraitFrame({ photo, uniforms }) {
+  // Load the chosen URL at native resolution. A responsive <img> can report
+  // density-adjusted dimensions smaller than the pixels uploaded to WebGL.
+  const portrait = useLoader(TextureLoader, photo);
+  useLayoutEffect(() => {
+    const crop = portraitCrop(portrait.image.width, portrait.image.height);
+    portrait.colorSpace = SRGBColorSpace;
+    portrait.repeat.set(...crop.repeat);
+    portrait.offset.set(...crop.offset);
+    portrait.needsUpdate = true;
+    return () => {
+      portrait.dispose();
+      useLoader.clear(TextureLoader, photo);
+    };
+  }, [photo, portrait]);
   return (
     <group>
       <mesh rotation-x={Math.PI / 2}>
@@ -96,7 +78,7 @@ export default function Monogram({ uniforms }) {
         <cylinderGeometry args={[.988, .988, .202, 96]} />
         <meshStandardMaterial color="#201d1b" metalness={.48} roughness={.46} />
       </mesh>
-      {[[-.082, 1.001, .02], [.085, 1, .024], [.103, .958, .007], [.103, .846, .005]].map(([z, radius, tube]) =>
+      {[[-.082, 1.001, .02], [.085, 1, .024], [.103, .976, .006], [.11, .9, .012]].map(([z, radius, tube]) =>
         <mesh key={radius} position-z={z}>
           <torusGeometry args={[radius, tube, 8, 112]} /><Gold uniforms={uniforms} />
         </mesh>
@@ -107,9 +89,9 @@ export default function Monogram({ uniforms }) {
         </bufferGeometry>
         <lineBasicMaterial color="#efc579" opacity={.63} transparent />
       </lineSegments>
-      <mesh position={[.032, 0, .11]} scale={[.92, .92, 1]}>
-        <extrudeGeometry args={[letters, bevel]} />
-        <Gold uniforms={uniforms} />
+      <mesh position-z={.107}>
+        <circleGeometry args={[.9, 112]} />
+        <meshBasicMaterial map={portrait} toneMapped={false} />
       </mesh>
     </group>
   );

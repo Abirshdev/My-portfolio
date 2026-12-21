@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useMedia } from '../../utils/useMotion';
 import { introPose } from './introPlayback';
-import Monogram from './Monogram';
+import PortraitFrame from './PortraitFrame';
 
 function Orbit({ satellite, radius, tilt, slant, dim = false }) {
   return (
@@ -38,14 +38,14 @@ function dustCloud(count) {
     const r = 1.15 + 2.6 * ((i * .75488) % 1);
     points[i * 3] = r * Math.cos(angle);
     points[i * 3 + 1] = .58 * r * Math.sin(angle);
-    points[i * 3 + 2] = Math.sin(i * 83.51) * 1.5 - .68;
+    points[i * 3 + 2] = Math.sin(i * 83.51) * 1.5 - 2.35;
   }
   return points;
 }
 
-function Reveal({ small, onReady, onFailure }) {
+function Reveal({ photo, small, onReady, onFailure }) {
   const { gl } = useThree();
-  const coin = useRef();
+  const portrait = useRef();
   const halo = useRef();
   const sparks = useRef();
   const time = useRef(0);
@@ -67,9 +67,9 @@ function Reveal({ small, onReady, onFailure }) {
   useFrame(({ pointer }, delta) => {
     time.current += Math.min(delta, .1);
     const pose = introPose(time.current);
-    const follow = small ? 0 : .09;
-    coin.current.rotation.set(pose.tilt - pointer.y * follow, pose.turn + pointer.x * follow, -.02);
-    coin.current.scale.setScalar(pose.scale);
+    const follow = small ? 0 : .065;
+    portrait.current.rotation.set(pose.tilt - pointer.y * follow, pose.turn + pointer.x * follow, 0);
+    portrait.current.scale.setScalar(pose.scale);
     uniforms.sweep.value = pose.glint;
     halo.current.rotation.z = -.34 + pose.orbit * .12;
     halo.current.rotation.y = .09 * Math.sin(pose.orbit);
@@ -91,21 +91,22 @@ function Reveal({ small, onReady, onFailure }) {
         <pointsMaterial color="#fbd18b" size={.014} transparent opacity={.74} depthWrite={false} />
       </points>
       <group ref={halo}>
-        <Orbit satellite={near} radius={2.19} tilt={1.11} slant={.32} />
-        <Orbit satellite={far} radius={2.04} tilt={-1.08} slant={-.32} dim />
+        <Orbit satellite={near} radius={2.19} tilt={1.055} slant={.32} />
+        <Orbit satellite={far} radius={2.04} tilt={-1.03} slant={-.32} dim />
       </group>
-      <group ref={coin}><Monogram uniforms={uniforms} /></group>
+      <group ref={portrait}><PortraitFrame photo={photo} uniforms={uniforms} /></group>
     </>
   );
 }
 
-export default function IntroScene({ onReady, onFailure }) {
+export default function IntroScene({ photo, onReady, onFailure }) {
   const small = useMedia('(max-width: 620px), (pointer: coarse)');
+  if (!photo) return null;
   return (
-    <Canvas camera={{ position: [0, 0, 6], fov: 37, near: .1, far: 16 }}
+    <Canvas aria-hidden="true" camera={{ position: [0, 0, 6], fov: 37, near: .1, far: 16 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
       dpr={[1, small ? 1.25 : 1.65]}>
-      <Reveal small={small} onReady={onReady} onFailure={onFailure} />
+      <Reveal photo={photo} small={small} onReady={onReady} onFailure={onFailure} />
     </Canvas>
   );
 }
