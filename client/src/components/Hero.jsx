@@ -30,7 +30,7 @@ export function Portrait({ name }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ onProjects }) {
   const profile = useProfile();
   const [given, ...family] = profile.name.split(/\s+/);
   return (
@@ -42,7 +42,7 @@ export default function Hero() {
           <h1 id="hero-title">{given}{family.length > 0 && <><br /><em>{family.join(' ')}</em></>}<span>.</span></h1>
           <p>{profile.focus}</p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#projects">View projects <Icon name="arrow" /></a>
+            <a className="btn btn-primary" href="#all-projects" onClick={onProjects}>View projects <Icon name="arrow" /></a>
             <a className="btn btn-outline" href="#resume">View resume <Icon name="down" /></a>
           </div>
         </div>

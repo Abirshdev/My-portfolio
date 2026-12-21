@@ -3,7 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useMedia } from '../utils/useMotion';
 import Icon from './Icon';
 
-export default function Navbar({ sections, onSearch }) {
+export default function Navbar({ sections, onSearch, onProjects }) {
   const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState('home');
   const [open, setOpen] = useState(false);
@@ -53,8 +53,12 @@ export default function Navbar({ sections, onSearch }) {
         {open && <div className="nav-shade" aria-hidden="true" onClick={close} />}
         <div id="nav-items" hidden={compact && !open}>
           {items.map(([id, label]) => (
-            <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}
-              onClick={() => setOpen(false)}>{label}</a>
+            <a key={id} href={id === 'projects' ? '#all-projects' : '#' + id}
+              aria-current={active === id ? 'location' : undefined}
+              onClick={() => {
+                if (id === 'projects') onProjects();
+                setOpen(false);
+              }}>{label}</a>
           ))}
         </div>
       </nav>

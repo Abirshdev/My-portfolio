@@ -19,6 +19,14 @@
 }
 .terminal-launcher:hover { background: #30281c; border-color: var(--gold); }
 .terminal-launcher kbd { font-size: .89rem; border-radius: 5px; padding: .15rem .38rem; background: #383027; }
+@media (min-width: 901px) and (max-width: 1540px) {
+  .portfolio-wrapper:has(#all-projects:target) .terminal-launcher {
+    left: .6rem;
+    width: 46px;
+    padding: 0;
+  }
+  .portfolio-wrapper:has(#all-projects:target) .terminal-launcher :is(span, kbd) { display: none; }
+}
 @media (max-width: 900px) {
   .terminal-launcher { left: auto; right: .85rem; bottom: max(.85rem, env(safe-area-inset-bottom)); width: 46px; padding: 0; }
   .terminal-launcher span, .terminal-launcher kbd, .portfolio-wrapper .scroll-top { display: none; }

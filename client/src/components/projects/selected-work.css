@@ -1,9 +1,8 @@
-.selected-work { margin-bottom: clamp(3rem, 6vw, 5rem); }
 .slide-nav, .slide-meta, .slide-meta a, .work-arrow {
   display: flex; align-items: center; justify-content: center;
 }
 .slide-nav { gap: clamp(1rem, 2.2vw, 2.1rem); }
-#selected-label { color: var(--primary); text-transform: uppercase; font: 600 .94rem var(--mono); letter-spacing: .22em; }
+#selected-label { margin: 0; color: var(--primary); text-transform: uppercase; font: 600 .94rem var(--mono); letter-spacing: .22em; }
 .work-arrow {
   border: 1px solid var(--primary); color: var(--primary); border-radius: 50%;
   width: 48px; height: 48px; transition: background .18s, color .18s, transform .2s;

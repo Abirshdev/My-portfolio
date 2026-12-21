@@ -39,7 +39,7 @@ function ProjectLinks({ project }) {
   return [['Live demo', project.live_url], ['GitHub', project.github_url]].map(([title, href]) =>
     /^https?:\/\//i.test(href) && <a key={title} href={href} target="_blank" rel="noopener noreferrer"
       onClick={() => trackProjectClick(project.name)} aria-label={title + ' for ' + project.name}>
-      {title}<Icon name="external" size={15} />
+      <span>{title}</span><Icon name={title === 'GitHub' ? 'github' : 'external'} size={17} />
     </a>
   );
 }
@@ -56,12 +56,14 @@ function ProjectCard({ project, onProject }) {
           {project.name}<Icon name="arrow" size={21} />
         </button></h3>
         <p>{project.description}</p>
-        <div className="tags">{project.tags?.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
-        <div className="work-actions">
-          {project.is_featured && <button className="case-link" aria-haspopup="dialog"
-            aria-label={'Case study for ' + project.name} onClick={() => onProject(project)}>Case study <Icon name="arrow" size={16} /></button>}
-          <ProjectLinks project={project} />
-        </div>
+      </div>
+      <div className="tags">{project.tags?.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+      <div className="work-actions">
+        <button className="case-link" aria-haspopup="dialog" onClick={() => onProject(project)}
+          aria-label={(project.is_featured ? 'Case study for ' : 'Details for ') + project.name}>
+          {project.is_featured ? 'Case study' : 'View details'}
+        </button>
+        <ProjectLinks project={project} />
       </div>
     </article>
   );
@@ -99,44 +101,59 @@ export function ProjectDialog({ project, onClose }) {
   );
 }
 
-export default function Projects({ projects, status, retry, onProject }) {
-  const [filters, setFilters] = useState(emptyFilters);
+export default function Projects({ projects, status, retry, onProject, filters, onFilters }) {
+  const featured = projects.some(project => project.is_featured);
+  const showAll = filters !== null || !featured;
+
+  return (
+    <section id="projects" aria-label="Projects" tabIndex={-1}>
+      <div className="container" id="all-projects" tabIndex={-1}>
+        <div hidden={showAll}>
+          <SelectedWork projects={projects} onProject={onProject} onAll={() => onFilters(emptyFilters)} />
+        </div>
+        {showAll && <ProjectDirectory projects={projects} status={status} retry={retry} onProject={onProject}
+          featured={featured} filters={filters ?? emptyFilters} onFilters={onFilters} />}
+      </div>
+    </section>
+  );
+}
+
+function ProjectDirectory({ projects, status, retry, onProject, featured, filters, onFilters }) {
   const groups = availableFilters(projects);
   const filtered = filterProjects(projects, filters, groups);
 
   function clear() {
-    setFilters(emptyFilters);
+    onFilters(emptyFilters);
     document.getElementById('project-search')?.focus();
   }
 
   return (
-    <section id="projects" aria-labelledby="work-title">
-      <div className="container">
-        <h2 id="work-title" className="sr-only">Projects</h2>
-        <SelectedWork projects={projects} onProject={onProject} onAll={() => setFilters(emptyFilters)} />
-        <div id="all-projects" tabIndex={-1}>
-          <h3>All projects</h3>
-          <ProjectFilterBar filters={filters} groups={groups} onChange={setFilters} />
-        </div>
-        {status === 'loading' && <p role="status" className="sr-only">Refreshing projects…</p>}
-        {status === 'error' && <p className="work-notice" role="status">Showing saved projects. <button className="retry" onClick={retry}>Refresh list</button></p>}
-        <p role="status" aria-atomic="true" className="sr-only">
-          {filtered.length + (filtered.length === 1 ? ' project shown' : ' projects shown')}
-        </p>
-        <div id="project-results">
-          {filtered.length > 0 ? (
-            <div className="work-grid">
-              {filtered.map(item => <ProjectCard key={item.id} project={item} onProject={onProject} />)}
-            </div>
-          ) : (
-            <div className="project-empty">
-              <h3>No matching projects</h3>
-              <p>Try another name, technology or project status.</p>
-              <button className="btn btn-outline" onClick={clear}>Clear filters</button>
-            </div>
-          )}
-        </div>
+    <>
+      <div className="directory-heading">
+        <h2>All projects <span aria-hidden="true">{projects.length}</span></h2>
+        {featured && <a href="#projects" onClick={() => onFilters(null)}>
+          <Icon name="arrow" size={17} /> Selected work
+        </a>}
       </div>
-    </section>
+      <ProjectFilterBar filters={filters} groups={groups} onChange={onFilters} />
+      {status === 'loading' && <p role="status" className="sr-only">Refreshing projects…</p>}
+      <p role="status" aria-atomic="true" className="sr-only">
+        {filtered.length + (filtered.length === 1 ? ' project shown' : ' projects shown')}
+      </p>
+      <div id="project-results">
+        {filtered.length > 0 ? (
+          <div className="work-grid">
+            {filtered.map(item => <ProjectCard key={item.id} project={item} onProject={onProject} />)}
+          </div>
+        ) : (
+          <div className="project-empty">
+            <h3>No matching projects</h3>
+            <p>Try another name, technology or project status.</p>
+            <button className="btn btn-outline" onClick={clear}>Clear filters</button>
+          </div>
+        )}
+      </div>
+      {status === 'error' && <p className="work-notice" role="status">Showing saved projects. <button className="retry" onClick={retry}>Refresh list</button></p>}
+    </>
   );
 }

@@ -41,7 +41,7 @@ export default function SelectedWork({ projects, onProject, onAll }) {
       aria-labelledby="selected-label" onKeyDown={navigate}>
       <div className="slide-nav">
         {arrow(-1)}
-        <span id="selected-label">Selected work</span>
+        <h2 id="selected-label">Selected work</h2>
         {arrow(1)}
       </div>
       <div className="slide-meta">

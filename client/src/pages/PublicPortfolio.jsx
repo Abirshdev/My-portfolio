@@ -15,6 +15,7 @@ import ScrollTop from '../components/ScrollTop';
 import CommandPalette from '../components/CommandPalette';
 import { initAnalytics, trackProjectClick } from '../utils/analytics';
 import { useProjects } from '../utils/useProjects';
+import { emptyFilters } from '../data/projectFilters';
 import { useReducedMotion, useReveals } from '../utils/useMotion';
 import { ProfileProvider } from '../data/profile';
 import usePortfolioContent from '../utils/usePortfolioContent';
@@ -45,6 +46,10 @@ const destinations = new Set([...allSections.map(([id]) => id), 'experience', 'a
 export default function PublicPortfolio() {
   const root = useRef(null);
   const { projects, status, retry } = useProjects();
+  // A null filter set keeps the landing page on Selected Work.
+  const [projectFilters, setProjectFilters] = useState(() =>
+    location.hash === '#all-projects' ? emptyFilters : null);
+  const showAllProjects = () => setProjectFilters(emptyFilters);
   const content = usePortfolioContent();
   const sections = content.reviews.length ? allSections : standardSections;
   const [hiring, setHiring] = useState(false);
@@ -94,6 +99,8 @@ export default function PublicPortfolio() {
 
   useEffect(() => {
     function followLink() {
+      if (location.hash === '#all-projects') setProjectFilters(emptyFilters);
+      if (location.hash === '#projects' || location.hash === '#home') setProjectFilters(null);
       if (shouldPlayIntro(location.hash, reduced, saveData)) {
         setTerminalLoaded(true);
         setOverlay('intro');
@@ -124,7 +131,9 @@ export default function PublicPortfolio() {
     return () => window.removeEventListener('keydown', shortcut);
   }, [terminalOpen]);
 
-  function jump(id) {
+  function jump(destination) {
+    const id = destination === 'projects' ? 'all-projects' : destination;
+    if (id === 'all-projects') showAllProjects();
     close();
     requestAnimationFrame(() => {
       const section = document.getElementById(id);
@@ -155,10 +164,11 @@ export default function PublicPortfolio() {
     <ProfileProvider>
       <div className="portfolio-wrapper" ref={root}>
         <a className="skip-link" href="#main">Skip to content</a>
-        <Navbar sections={sections} onSearch={() => setOverlay('palette')} />
+        <Navbar sections={sections} onSearch={() => setOverlay('palette')} onProjects={showAllProjects} />
         <main id="main">
-          <Hero />
-          <Projects projects={projects} status={status} retry={retry} onProject={openProject} />
+          <Hero onProjects={showAllProjects} />
+          <Projects projects={projects} status={status} retry={retry} onProject={openProject}
+            filters={projectFilters} onFilters={setProjectFilters} />
           <Skills projects={projects} onProject={openProject} view={view} onView={setView} />
           <Resume experiences={content.experiences} onHiring={discussRole} onMatrix={() => showSkills('grid')} />
           <About onHiring={discussRole} />
