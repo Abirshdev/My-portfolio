@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { complete, isTerminalShortcut, parseCommand, recall, suggestions } from '../src/components/terminal/commands.js';
+import { chapters, startsInTerminal, tourStep, complete, isTerminalShortcut, parseCommand, recall, suggestions } from '../src/components/terminal/commands.js';
 import { validate } from '../src/components/contact/validation.js';
 import { getActivity, getRepository, repoSlug } from '../src/components/github/github.js';
 
@@ -81,4 +81,41 @@ test('GitHub deduplicates requests, shares public stats and serves stale results
   const absent = await getRepository('owner/new');
   assert.ok(absent.limited && !absent.data);
   assert.equal(calls.length, count);
+});
+
+test('root visits always start with the intro and section links bypass it', () => {
+  for (const hash of ['', '#terminal', '', '#']) assert.equal(startsInTerminal(hash), true);
+  for (const hash of ['#main', '#home', ...chapters.map(item => '#' + item.id)]) {
+    assert.equal(startsInTerminal(hash), false);
+  }
+});
+
+test('the tour covers the portfolio end to end and can move back or finish', () => {
+  assert.deepEqual(chapters.map(item => item.id), [
+    'about', 'projects', 'skills', 'experience', 'github', 'testimonials', 'blog', 'contact',
+  ]);
+  let step = tourStep('tour');
+  for (let i = 0; i < chapters.length; i++) {
+    assert.equal(step, i);
+    assert.equal(tourStep('back', step), i === 0 ? null : i - 1);
+    step = tourStep('next', step);
+  }
+  assert.equal(step, null);
+  assert.equal(tourStep('next', undefined), null);
+});
+
+test('visitors can read every chapter or jump to its section by command', () => {
+  for (const { command, id } of chapters) {
+    assert.equal(parseCommand(command, projects).command, command);
+    assert.deepEqual(parseCommand('go ' + id, projects), { command: 'go', id });
+  }
+  for (const command of ['tour', 'all', 'next', 'back', 'intro', 'resume']) {
+    assert.equal(parseCommand(command, projects).command, command);
+  }
+  assert.equal(parseCommand('portfolio', projects).command, 'all');
+  assert.equal(parseCommand('browse', projects).command, 'exit');
+  assert.equal(complete('go pro', projects), 'go projects');
+  assert.equal(complete('to', projects), 'tour');
+  assert.ok(parseCommand('go admin', projects).error);
+  assert.ok(parseCommand('go https://example.org', projects).error);
 });

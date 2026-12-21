@@ -1,35 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { getApiUrl } from '../utils/api';
-
-const DEFAULT_EXPERIENCES = [
-  {
-    id: '1',
-    title: 'Full Stack Lead Developer',
-    company: 'Smart Hospital Queue Management (SHQMS)',
-    period: '2024 - Present',
-    location: 'Bahir Dar, Ethiopia',
-    description: 'Architected and built a real-time healthcare queue management platform for Ethiopian regional hospitals. Developed live doctor and triage dashboards, automated SMS patient notifications, and queue routing reducing average wait times by 40%.',
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO']
-  },
-  {
-    id: '2',
-    title: 'Full Stack Software Engineer',
-    company: 'Campus PC Monitoring System',
-    period: '2023 - 2024',
-    location: 'Bahir Dar University',
-    description: 'Engineered student PC check-in/check-out security tracking system for university campus gates. Implemented barcode validation, role-based authorization for security officers, and real-time audit logging.',
-    tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Tailwind CSS']
-  },
-  {
-    id: '3',
-    title: 'MERN Stack & Mobile Web Specialist',
-    company: 'Smart Grocery Solutions',
-    period: '2023 - 2024',
-    location: 'Freelance / Remote',
-    description: 'Designed and deployed intelligent grocery shopping and inventory tracking application with instant budget calculations, offline cart persistence, and clean UI.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Vercel']
-  }
-];
+import React from 'react';
 
 function ExperienceItem({ exp }) {
 
@@ -86,18 +55,7 @@ function ExperienceItem({ exp }) {
   );
 }
 
-export default function Experience() {
-  const [experiences, setExperiences] = useState(DEFAULT_EXPERIENCES);
-
-  useEffect(() => {
-    fetch(getApiUrl('/api/experience'))
-      .then(r => r.json())
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) setExperiences(data);
-      })
-      .catch(() => {});
-  }, []);
-
+export default function Experience({ experiences }) {
   return (
     <section id="experience" className="experience reveal visible" style={{ background: 'var(--bg-2)' }}>
       <div className="container">

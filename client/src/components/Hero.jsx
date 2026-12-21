@@ -5,7 +5,7 @@ import StarField from './StarField';
 import SocialLinks from './SocialLinks';
 import '../styles/hero.css';
 
-function Portrait({ name }) {
+export function Portrait({ name }) {
   return (
     <div className="portrait">
       <svg className="orbital-art" viewBox="0 0 500 500" fill="none" aria-hidden="true">

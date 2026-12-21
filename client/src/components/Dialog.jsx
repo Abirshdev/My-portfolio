@@ -15,7 +15,7 @@ function containFocus(event) {
   }
 }
 
-export default function Dialog({ label, open = true, onClose, children, className }) {
+export default function Dialog({ label, open = true, onClose, children, className, initialFocus = 'input' }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     if (!open) return;
@@ -23,12 +23,12 @@ export default function Dialog({ label, open = true, onClose, children, classNam
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     dialog.showModal();
-    dialog.querySelector('input')?.focus({ preventScroll: true });
+    dialog.querySelector(initialFocus)?.focus({ preventScroll: true });
     return () => {
       dialog.close();
       document.body.style.overflow = previous;
     };
-  }, [open]);
+  }, [open, initialFocus]);
 
   return (
     <dialog ref={ref} className={className} aria-label={label} onKeyDown={containFocus}

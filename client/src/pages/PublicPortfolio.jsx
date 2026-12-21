@@ -15,13 +15,22 @@ import { initAnalytics, trackProjectClick } from '../utils/analytics';
 import { useProjects } from '../utils/useProjects';
 import { useReducedMotion, useReveals } from '../utils/useMotion';
 import { ProfileProvider } from '../data/profile';
-import { isTerminalShortcut } from '../components/terminal/commands';
+import usePortfolioContent from '../utils/usePortfolioContent';
+import { isTerminalShortcut, startsInTerminal } from '../components/terminal/commands';
 import Icon from '../components/Icon';
 import ActivitySection from '../components/github/ActivitySection';
 import '../styles/portfolio.css';
 import '../styles/terminal-launcher.css';
 
-const Terminal = lazy(() => import('../components/terminal/Terminal'));
+const Terminal = lazy(() => import('../components/terminal/Terminal').catch(() => ({
+  // Keep the regular portfolio usable if a stale asset fails during a deployment.
+  default: ({ open, onClose }) => open && (
+    <div className="terminal-loading" role="alert">
+      The terminal could not load.
+      <button className="btn btn-primary" onClick={onClose}>Browse portfolio</button>
+    </div>
+  ),
+})));
 
 const sections = [
   ['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['about', 'About'],
@@ -31,8 +40,9 @@ const sections = [
 export default function PublicPortfolio() {
   const root = useRef(null);
   const { projects, status, retry } = useProjects();
-  const [overlay, setOverlay] = useState(null);
-  const [terminalLoaded, setTerminalLoaded] = useState(false);
+  const content = usePortfolioContent();
+  const [overlay, setOverlay] = useState(() => startsInTerminal(location.hash) ? 'terminal' : null);
+  const [terminalLoaded, setTerminalLoaded] = useState(overlay === 'terminal');
   const terminalOpen = overlay === 'terminal';
   const close = () => setOverlay(null);
   const openTerminal = () => {
@@ -48,7 +58,16 @@ export default function PublicPortfolio() {
     if (sections.some(([id]) => id === hash)) {
       document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
     }
-    return initAnalytics();
+    function followLink() {
+      if (startsInTerminal(location.hash)) openTerminal();
+      else if (sections.some(([id]) => id === location.hash.slice(1))) close();
+    }
+    window.addEventListener('hashchange', followLink);
+    const stop = initAnalytics();
+    return () => {
+      window.removeEventListener('hashchange', followLink);
+      stop();
+    };
   }, []);
   useEffect(() => {
     if (reduced) setView('grid');
@@ -83,7 +102,7 @@ export default function PublicPortfolio() {
   }
 
   function openProject(item) {
-    setOverlay({ project: item });
+    setOverlay({ project: item, fromTerminal: terminalOpen });
     trackProjectClick(item.name);
   }
 
@@ -102,10 +121,10 @@ export default function PublicPortfolio() {
           <Projects projects={projects} status={status} retry={retry} onProject={openProject} />
           <Skills projects={projects} onProject={openProject} view={view} onView={setView} />
           <About />
-          <Experience />
+          <Experience experiences={content.experiences} />
           <ActivitySection />
-          <Testimonials />
-          <Blog />
+          <Testimonials reviews={content.reviews} />
+          <Blog posts={content.posts} />
           <Contact />
         </main>
         <Footer />
@@ -117,10 +136,15 @@ export default function PublicPortfolio() {
         </button>
         {overlay === 'palette' && <CommandPalette sections={sections} projects={projects} view={view}
           onClose={close} onProject={openProject} onJump={jump} onTerminal={openTerminal} onView={showSkills} />}
-        {overlay?.project && <ProjectDialog project={overlay.project} onClose={close} />}
+        {overlay?.project && <ProjectDialog project={overlay.project} onClose={overlay.fromTerminal ? openTerminal : close} />}
         {terminalLoaded && (
-          <Suspense fallback={terminalOpen && <p className="sr-only" role="status">Loading terminal…</p>}>
-            <Terminal open={terminalOpen} projects={projects} onProject={openProject}
+          <Suspense fallback={terminalOpen && (
+            <div className="terminal-loading">
+              <span role="status">Opening terminal…</span>
+              <button className="btn btn-primary" onClick={close}>Browse portfolio</button>
+            </div>
+          )}>
+            <Terminal open={terminalOpen} content={content} onJump={jump} projects={projects} onProject={openProject}
               onClose={close} onOrbit={() => showSkills('orbit')} />
           </Suspense>
         )}

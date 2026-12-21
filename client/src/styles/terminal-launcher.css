@@ -27,3 +27,15 @@
 @media (max-width: 620px) {
   .portfolio-wrapper:has(.contact-form:focus-within) .terminal-launcher { visibility: hidden; }
 }
+.terminal-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  background: #0e0e10;
+  text-align: center;
+  color: #edca87;
+  font: .94rem var(--mono);
+}

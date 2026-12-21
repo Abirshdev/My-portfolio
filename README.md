@@ -2,7 +2,9 @@
 
 **[Abirshdev Portfolio](https://abirshdev-portfolio.vercel.app/)** · Live demo
 
-Explore projects, the 3D skills orbit and the interactive terminal. The portfolio uses React 18, Vite, Express and Supabase.
+Type `tour` to explore the portfolio step by step, `all` to read it in one view, or `help` for the command list. Choose **Browse portfolio** or press Esc to use the regular site.
+
+The portfolio uses React 18, Vite, Express and Supabase.
 
 ---
 
