@@ -10,7 +10,7 @@ export const chapters = [
 ];
 
 export const help = [
-  ['intro', 'Show the introduction'],
+  ['intro', 'Replay the introduction'],
   ['tour', 'Explore one section at a time'],
   ['all', 'Read the whole portfolio'],
   ['next', 'Advance the tour'],

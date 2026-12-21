@@ -9,7 +9,7 @@ import './terminal.css';
 
 const prompt = 'abirsh@portfolio:~$';
 
-export default function Terminal({ open, projects, content, onProject, onClose, onOrbit, onJump }) {
+export default function Terminal({ open, projects, content, onProject, onClose, onOrbit, onJump, onReplay }) {
   const { theme, toggleTheme } = useTheme();
   const profile = useProfile();
   const [input, setInput] = useState('');
@@ -73,6 +73,7 @@ export default function Terminal({ open, projects, content, onProject, onClose, 
     if (result.command === 'clear' || result.command === 'intro') {
       setEntries([]);
       setWelcome(result.command === 'intro');
+      if (result.command === 'intro') onReplay();
       focusPrompt();
       return;
     }

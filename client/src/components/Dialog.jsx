@@ -15,7 +15,7 @@ function containFocus(event) {
   }
 }
 
-export default function Dialog({ label, open = true, onClose, children, className, initialFocus = 'input' }) {
+export default function Dialog({ label, open = true, onClose, children, className, initialFocus = 'input', dismissText }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     if (!open) return;
@@ -35,8 +35,8 @@ export default function Dialog({ label, open = true, onClose, children, classNam
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === ref.current) onClose(); }}>
       <div className="dialog-inner">
-        <button type="button" className="icon-btn dismiss" aria-label="Close dialog" onClick={onClose}>
-          <Icon name="close" />
+        <button type="button" className="icon-btn dismiss" aria-label={dismissText || 'Close dialog'} onClick={onClose}>
+          {dismissText}<Icon name={dismissText ? 'arrow' : 'close'} />
         </button>
         {children}
       </div>

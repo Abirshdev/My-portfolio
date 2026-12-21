@@ -1,6 +1,8 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
+import PortfolioIntro from '../components/3d/PortfolioIntro';
+import { shouldPlayIntro } from '../components/3d/introPlayback';
 import About from '../components/About';
 import Experience from '../components/Experience';
 import Projects, { ProjectDialog } from '../components/Projects';
@@ -41,15 +43,24 @@ export default function PublicPortfolio() {
   const root = useRef(null);
   const { projects, status, retry } = useProjects();
   const content = usePortfolioContent();
-  const [overlay, setOverlay] = useState(() => startsInTerminal(location.hash) ? 'terminal' : null);
-  const [terminalLoaded, setTerminalLoaded] = useState(overlay === 'terminal');
+  const reduced = useReducedMotion();
+  const saveData = Boolean(navigator.connection?.saveData);
+  const skipMotion = reduced || saveData;
+  const [overlay, setOverlay] = useState(() => {
+    if (shouldPlayIntro(location.hash, reduced, saveData)) return 'intro';
+    return startsInTerminal(location.hash) ? 'terminal' : null;
+  });
+  // Fetch the terminal in parallel so that skipping never waits on Three.js.
+  const [terminalLoaded, setTerminalLoaded] = useState(overlay != null);
+  const finishIntro = useCallback(() => {
+    setOverlay(current => current === 'intro' ? 'terminal' : current);
+  }, []);
   const terminalOpen = overlay === 'terminal';
   const close = () => setOverlay(null);
   const openTerminal = () => {
     setTerminalLoaded(true);
     setOverlay('terminal');
   };
-  const reduced = useReducedMotion();
   const [view, setView] = useState(reduced ? 'grid' : 'orbit');
   useReveals(root);
 
@@ -58,20 +69,24 @@ export default function PublicPortfolio() {
     if (sections.some(([id]) => id === hash)) {
       document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
     }
+    return initAnalytics();
+  }, []);
+
+  useEffect(() => {
     function followLink() {
-      if (startsInTerminal(location.hash)) openTerminal();
+      if (shouldPlayIntro(location.hash, reduced, saveData)) {
+        setTerminalLoaded(true);
+        setOverlay('intro');
+      } else if (startsInTerminal(location.hash)) openTerminal();
       else if (sections.some(([id]) => id === location.hash.slice(1))) close();
     }
     window.addEventListener('hashchange', followLink);
-    const stop = initAnalytics();
-    return () => {
-      window.removeEventListener('hashchange', followLink);
-      stop();
-    };
-  }, []);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, [reduced, saveData]);
   useEffect(() => {
     if (reduced) setView('grid');
-  }, [reduced]);
+    if (skipMotion) finishIntro();
+  }, [reduced, skipMotion, finishIntro]);
 
   useEffect(() => {
     function shortcut(event) {
@@ -134,6 +149,7 @@ export default function PublicPortfolio() {
           onClick={openTerminal}>
           <Icon name="terminal" size={20} /><span>Terminal</span><kbd aria-hidden="true">`</kbd>
         </button>
+        {overlay === 'intro' && !skipMotion && <PortfolioIntro onFinish={finishIntro} />}
         {overlay === 'palette' && <CommandPalette sections={sections} projects={projects} view={view}
           onClose={close} onProject={openProject} onJump={jump} onTerminal={openTerminal} onView={showSkills} />}
         {overlay?.project && <ProjectDialog project={overlay.project} onClose={overlay.fromTerminal ? openTerminal : close} />}
@@ -145,6 +161,7 @@ export default function PublicPortfolio() {
             </div>
           )}>
             <Terminal open={terminalOpen} content={content} onJump={jump} projects={projects} onProject={openProject}
+              onReplay={() => { if (!skipMotion) setOverlay('intro'); }}
               onClose={close} onOrbit={() => showSkills('orbit')} />
           </Suspense>
         )}
