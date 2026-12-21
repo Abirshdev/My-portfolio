@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS projects (
     tags TEXT[] DEFAULT '{}',
     image_url TEXT,
     is_featured BOOLEAN DEFAULT FALSE,
+    status TEXT NOT NULL DEFAULT 'in_progress' CONSTRAINT projects_status_check CHECK (status IN ('live', 'in_progress')),
     display_order INT DEFAULT 0,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -118,7 +119,7 @@ CREATE POLICY "Public can insert analytics sessions" ON analytics_sessions FOR I
 CREATE POLICY "Public can insert analytics events" ON analytics_events FOR INSERT WITH CHECK (true);
 
 -- 4. Seed Data: Projects
-INSERT INTO projects (name, category, description, live_url, github_url, tags, image_url, is_featured, display_order)
+INSERT INTO projects (name, category, description, live_url, github_url, tags, image_url, is_featured, status, display_order)
 VALUES
 (
     'Smart Hospital Queue Management',
@@ -129,6 +130,7 @@ VALUES
     ARRAY['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO'],
     NULL,
     TRUE,
+    'live',
     1
 ),
 (
@@ -140,6 +142,7 @@ VALUES
     ARRAY['MongoDB', 'Express.js', 'Node.js', 'JavaScript'],
     '/campuspc.jpg',
     TRUE,
+    'live',
     2
 ),
 (
@@ -151,6 +154,7 @@ VALUES
     ARRAY['React', 'Node.js', 'MongoDB', 'Vercel'],
     NULL,
     TRUE,
+    'live',
     3
 ),
 (
@@ -162,6 +166,7 @@ VALUES
     ARRAY['React', 'Node.js', 'MongoDB'],
     NULL,
     FALSE,
+    'in_progress',
     4
 ),
 (
@@ -173,6 +178,7 @@ VALUES
     ARRAY['Vue.js', 'Firebase', 'CSS3'],
     NULL,
     FALSE,
+    'in_progress',
     5
 )
 ON CONFLICT DO NOTHING;

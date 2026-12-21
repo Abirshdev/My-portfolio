@@ -3,6 +3,7 @@ import { useInView } from '../../utils/useMotion';
 import Icon from '../Icon';
 
 const GitHubActivity = lazy(() => import('./GitHubActivity'));
+const ContributionCalendar = lazy(() => import('./ContributionCalendar'));
 
 export default function ActivitySection() {
   const region = useRef(null);
@@ -13,8 +14,12 @@ export default function ActivitySection() {
   return (
     <section id="github" ref={region} aria-labelledby="github-title">
       <div className="container">
+        <div style={{ minHeight: '12rem' }}>
+          {load && <Suspense fallback={<p role="status">Loading contributions…</p>}><ContributionCalendar /></Suspense>}
+          <h2 id="github-title">GitHub activity</h2>
+        </div>
         <div className="section-heading">
-          <div><span className="eyebrow">Public repositories</span><h2 id="github-title">GitHub activity</h2></div>
+          <h3>Recent repositories</h3>
           <a className="btn btn-outline" href="https://github.com/Abirshdev" target="_blank" rel="noopener noreferrer">
             @Abirshdev <Icon name="external" />
           </a>

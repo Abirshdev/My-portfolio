@@ -48,6 +48,7 @@ export const localStore = {
       tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO'],
       image_url: null,
       is_featured: true,
+      status: 'live',
       display_order: 1,
       created_at: new Date('2025-05-01').toISOString()
     },
@@ -61,6 +62,7 @@ export const localStore = {
       tags: ['MongoDB', 'Express.js', 'Node.js', 'JavaScript'],
       image_url: '/campuspc.jpg',
       is_featured: true,
+      status: 'live',
       display_order: 2,
       created_at: new Date('2025-04-20').toISOString()
     },
@@ -74,6 +76,7 @@ export const localStore = {
       tags: ['React', 'Node.js', 'MongoDB', 'Vercel'],
       image_url: null,
       is_featured: true,
+      status: 'live',
       display_order: 3,
       created_at: new Date('2025-06-10').toISOString()
     },
@@ -87,6 +90,7 @@ export const localStore = {
       tags: ['React', 'Node.js', 'MongoDB'],
       image_url: null,
       is_featured: false,
+      status: 'in_progress',
       display_order: 4,
       created_at: new Date('2025-03-15').toISOString()
     },
@@ -100,6 +104,7 @@ export const localStore = {
       tags: ['Vue.js', 'Firebase', 'CSS3'],
       image_url: null,
       is_featured: false,
+      status: 'in_progress',
       display_order: 5,
       created_at: new Date('2025-02-10').toISOString()
     }

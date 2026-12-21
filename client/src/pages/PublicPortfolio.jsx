@@ -40,7 +40,7 @@ const allSections = [
 ];
 
 const standardSections = allSections.filter(([id]) => id !== 'testimonials');
-const destinations = new Set([...allSections.map(([id]) => id), 'experience']);
+const destinations = new Set([...allSections.map(([id]) => id), 'experience', 'all-projects']);
 
 export default function PublicPortfolio() {
   const root = useRef(null);

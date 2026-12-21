@@ -4,7 +4,7 @@
 -- ==============================================================================
 
 -- Seed Projects
-INSERT INTO projects (name, category, description, live_url, github_url, tags, image_url, is_featured, display_order)
+INSERT INTO projects (name, category, description, live_url, github_url, tags, image_url, is_featured, status, display_order)
 VALUES
 (
     'Smart Hospital Queue Management',
@@ -15,6 +15,7 @@ VALUES
     ARRAY['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO'],
     NULL,
     TRUE,
+    'live',
     1
 ),
 (
@@ -26,6 +27,7 @@ VALUES
     ARRAY['MongoDB', 'Express.js', 'Node.js', 'JavaScript'],
     '/campuspc.jpg',
     TRUE,
+    'live',
     2
 ),
 (
@@ -37,6 +39,7 @@ VALUES
     ARRAY['React', 'Node.js', 'MongoDB', 'Vercel'],
     NULL,
     TRUE,
+    'live',
     3
 ),
 (
@@ -48,6 +51,7 @@ VALUES
     ARRAY['React', 'Node.js', 'MongoDB'],
     NULL,
     FALSE,
+    'in_progress',
     4
 ),
 (
@@ -59,6 +63,7 @@ VALUES
     ARRAY['Vue.js', 'Firebase', 'CSS3'],
     NULL,
     FALSE,
+    'in_progress',
     5
 )
 ON CONFLICT DO NOTHING;

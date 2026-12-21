@@ -5,9 +5,9 @@ export default function useGitHub(load, key) {
   useEffect(() => {
     let mounted = true;
     setResult(null);
-    load(key).then(value => { if (mounted) setResult(value); })
-      .catch(() => { if (mounted) setResult({ stale: true }); });
+    load(key).then(value => { if (mounted) setResult({ key, value }); })
+      .catch(() => { if (mounted) setResult({ key, value: { stale: true } }); });
     return () => { mounted = false; };
   }, [load, key]);
-  return result;
+  return result && result.key === key ? result.value : null;
 }

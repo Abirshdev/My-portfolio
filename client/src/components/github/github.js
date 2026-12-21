@@ -27,21 +27,23 @@ function save(key, record) {
 
 // Store only the public fields this interface displays. A failed refresh never
 // replaces good data. Bound retries across the activity and detail widgets.
-async function request(path, select) {
-  const key = 'pf:github:v1:' + path;
+export async function request(path, select, origin = base) {
+  const scope = origin === base ? 'pf:github:' : 'pf:calendar:';
+  const key = scope + 'v1:' + path;
+  const retryKey = scope + 'retry';
   const cached = read(key);
   if (cached?.saved && Date.now() - cached.saved < freshFor) return { data: cached.data };
-  const limited = read('pf:github:retry')?.until > Date.now();
+  const limited = read(retryKey)?.until > Date.now();
   if (limited || cached?.retry > Date.now()) return { data: cached?.data, stale: true, limited };
-  if (inFlight.has(path)) return inFlight.get(path);
+  if (inFlight.has(key)) return inFlight.get(key);
 
   const pending = (async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8500);
     let rateLimited = false;
     try {
-      const response = await fetch(base + path, {
-        headers: { Accept: 'application/vnd.github+json' },
+      const response = await fetch(origin + path, {
+        headers: { Accept: origin === base ? 'application/vnd.github+json' : 'application/json' },
         credentials: 'omit', signal: controller.signal,
       });
       if (response.status === 403 || response.status === 429) {
@@ -49,7 +51,7 @@ async function request(path, select) {
         const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000 || 0;
         const retry = Number(response.headers.get('retry-after')) * 1000 || 0;
         const until = Math.max(Date.now() + 60000, reset, Date.now() + retry);
-        save('pf:github:retry', { until });
+        save(retryKey, { until });
       }
       if (!response.ok) throw new Error('Unavailable');
       const data = select(await response.json());
@@ -62,8 +64,8 @@ async function request(path, select) {
       clearTimeout(timer);
     }
   })();
-  inFlight.set(path, pending);
-  try { return await pending; } finally { inFlight.delete(path); }
+  inFlight.set(key, pending);
+  try { return await pending; } finally { inFlight.delete(key); }
 }
 
 function repository(row) {

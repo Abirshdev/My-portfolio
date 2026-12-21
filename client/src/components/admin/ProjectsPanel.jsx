@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { projectStatus } from '../../data/projectFilters';
 import { getApiUrl } from '../../utils/api';
 
 export default function ProjectsPanel() {
@@ -9,6 +10,7 @@ export default function ProjectsPanel() {
   const [form, setForm] = useState({
     name: '',
     category: 'fullstack',
+    status: 'in_progress',
     description: '',
     live_url: '',
     github_url: '',
@@ -18,7 +20,7 @@ export default function ProjectsPanel() {
   const fetchProjects = () => {
     fetch(getApiUrl('/api/projects'))
       .then(r => r.json())
-      .then(data => setProjects(data || []))
+      .then(data => setProjects(Array.isArray(data) ? data : []))
       .catch(err => console.error('Error fetching projects:', err));
   };
 
@@ -31,6 +33,7 @@ export default function ProjectsPanel() {
     setForm({
       name: '',
       category: 'fullstack',
+      status: 'in_progress',
       description: '',
       live_url: '',
       github_url: '',
@@ -44,6 +47,7 @@ export default function ProjectsPanel() {
     setForm({
       name: p.name,
       category: p.category,
+      status: projectStatus(p),
       description: p.description,
       live_url: p.live_url || '',
       github_url: p.github_url || '',
@@ -69,6 +73,7 @@ export default function ProjectsPanel() {
         body: JSON.stringify(form)
       });
 
+      if (res.status === 409) throw new Error('Apply the project status migration before saving this status.');
       if (!res.ok) throw new Error('Failed to save project');
 
       setShowForm(false);
@@ -129,6 +134,14 @@ export default function ProjectsPanel() {
               </div>
             </div>
 
+            <div className="field-group">
+              <label htmlFor="project-status">Project status</label>
+              <select id="project-status" value={form.status}
+                onChange={e => setForm(f => ({ ...f, status: e.target.value }))}>
+                <option value="in_progress">In Progress</option>
+                <option value="live">Live</option>
+              </select>
+            </div>
             <div className="field-group">
               <label>Description *</label>
               <textarea

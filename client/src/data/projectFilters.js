@@ -26,3 +26,24 @@ export function availableFilters(projects) {
   }
   return filters;
 }
+
+export const statuses = { live: 'Live', in_progress: 'In Progress' };
+
+// Older API rows predate the status column. An explicit status always wins.
+export function projectStatus(project) {
+  if (project.status === 'live' || project.status === 'in_progress') return project.status;
+  return /^https?:\/\/[^\s/]+/i.test(project.live_url?.trim() || '') ? 'live' : 'in_progress';
+}
+
+export const emptyFilters = { status: 'all', group: 'All', query: '' };
+
+export function filterProjects(projects, filters, groups = availableFilters(projects)) {
+  const group = groups.find(item => item.label === filters.group) || groups[0];
+  const words = filters.query.trim().toLowerCase().split(/\s+/);
+  return projects.filter(project => {
+    if (filters.status !== 'all' && projectStatus(project) !== filters.status) return false;
+    if (!group.matches(project)) return false;
+    const text = [project.name, project.description, ...(project.tags || [])].join(' ').toLowerCase();
+    return words.every(word => text.includes(word));
+  });
+}

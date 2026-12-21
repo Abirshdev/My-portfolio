@@ -1,0 +1,68 @@
+.contribution-widget { text-align: center; }
+.contribution-panel {
+  text-align: left; margin-inline: auto; max-width: 580px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: clamp(1.05rem, 2.6vw, 1.85rem);
+}
+.contribution-panel:has([aria-expanded="true"]) { max-width: none; }
+.contribution-head, .contribution-detail, .contribution-detail :is(button, a), .heat-legend {
+  display: flex; align-items: center; gap: .8rem;
+}
+.contribution-head { color: var(--primary); }
+.contribution-head strong { color: var(--text); font-size: clamp(1.13rem, 2vw, 1.52rem); letter-spacing: -.035em; line-height: 1.25; }
+.contribution-head select {
+  margin-left: auto; border-radius: 999px; background: var(--bg-2); color: var(--primary); border: 1px solid var(--border);
+  padding: .55rem .72rem; min-height: 42px; font: 600 .93rem var(--mono); cursor: pointer;
+}
+.contribution-detail {
+  margin-top: .9rem; border-top: 1px solid var(--border); padding-top: .8rem; color: var(--text-2);
+  justify-content: space-between; flex-wrap: wrap; font-size: .94rem; font-variant-numeric: tabular-nums;
+}
+.contribution-detail :is(button, a) { gap: .45rem; color: var(--primary); font-weight: 600; min-height: 42px; }
+.contribution-detail button { padding: .45rem .88rem; border: 1px solid var(--border); border-radius: 999px; }
+.contribution-detail button:enabled:hover { border-color: var(--primary); background: var(--bg-2); }
+.contribution-detail button:disabled { color: var(--text-3); cursor: default; }
+.calendar-status { font-size: .85rem; margin-top: .7rem; color: var(--text-2); }
+.portfolio-wrapper #github-title {
+  display: flex; align-items: center; justify-content: center; gap: .95rem; margin: 1.25rem 0 3rem;
+  color: var(--primary); text-transform: uppercase; font: 600 .8rem var(--mono); letter-spacing: .2em;
+}
+#github-title::before, #github-title::after { content: ''; width: 40px; height: 1px; background: var(--line); }
+.calendar-loading { display: inline-block; background: var(--bg-3); border-radius: 6px; color: transparent; animation: breathe 1.3s ease-in-out infinite alternate; }
+@keyframes breathe { to { opacity: .45; } }
+.heat-scroll { overflow-x: auto; overflow-y: hidden; position: relative; margin-top: .9rem; padding-block: .35rem; }
+.heat-grid {
+  display: grid; grid-template-columns: repeat(var(--weeks), minmax(12px, 1fr));
+  max-width: calc(var(--weeks) * 24px + 4px);
+  width: 100%; min-width: max-content; gap: 4px; padding: 4px;
+}
+.heat-grid span { font: .75rem var(--mono); color: var(--text-3); white-space: nowrap; width: 0; margin-bottom: .4rem; }
+.heat-day, .heat-legend i { aspect-ratio: 1; border-radius: 3px; display: block; background: var(--bg-3); }
+.heat-day { width: 100%; min-width: 12px; }
+.contribution-widget [data-level="1"] { background: #ecd193; }
+.contribution-widget [data-level="2"] { background: #d8a440; }
+.contribution-widget [data-level="3"] { background: #a6741b; }
+.contribution-widget [data-level="4"] { background: #694208; }
+[data-theme="dark"] .contribution-widget [data-level="0"] { background: #38383d; }
+[data-theme="dark"] .contribution-widget [data-level="1"] { background: #805a20; }
+[data-theme="dark"] .contribution-widget [data-level="2"] { background: #ac792a; }
+[data-theme="dark"] .contribution-widget [data-level="3"] { background: #e0ae58; }
+[data-theme="dark"] .contribution-widget [data-level="4"] { background: #ffe4a0; }
+.heat-day:is(:hover, [aria-pressed="true"]) { outline: 1px solid var(--text); outline-offset: 1px; }
+.heat-day:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.heat-legend { justify-content: end; gap: .3rem; font-size: .77rem; color: var(--text-3); margin-top: .7rem; }
+.heat-legend i { width: 12px; }
+#github .section-heading { align-items: center; margin-bottom: 1.1rem; }
+#github .section-heading h3 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
+@media (max-width: 700px) {
+  .heat-grid { grid-template-columns: repeat(var(--weeks), 20px); gap: 4px; }
+  .heat-day { width: 20px; }
+}
+@media (max-width: 500px) {
+  .contribution-head { gap: .55rem; }
+  .contribution-head > svg { width: 22px; }
+  .contribution-head select { padding-inline: .45rem; }
+  .contribution-head strong { font-size: 1rem; }
+  .contribution-detail { font-size: .87rem; }
+  .contribution-detail button { width: 100%; justify-content: center; }
+}

@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS projects (
     tags TEXT[] DEFAULT '{}',
     image_url TEXT,
     is_featured BOOLEAN DEFAULT FALSE,
+    status TEXT NOT NULL DEFAULT 'in_progress' CONSTRAINT projects_status_check CHECK (status IN ('live', 'in_progress')),
     display_order INT DEFAULT 0,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()

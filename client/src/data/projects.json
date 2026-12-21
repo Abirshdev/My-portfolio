@@ -14,7 +14,8 @@
       "Socket.IO"
     ],
     "image_url": null,
-    "is_featured": true
+    "is_featured": true,
+    "status": "live"
   },
   {
     "id": "2",
@@ -30,7 +31,8 @@
       "JavaScript"
     ],
     "image_url": "/campuspc.jpg",
-    "is_featured": true
+    "is_featured": true,
+    "status": "live"
   },
   {
     "id": "3",
@@ -46,7 +48,8 @@
       "Vercel"
     ],
     "image_url": null,
-    "is_featured": true
+    "is_featured": true,
+    "status": "live"
   },
   {
     "id": "4",
@@ -61,7 +64,8 @@
       "MongoDB"
     ],
     "image_url": null,
-    "is_featured": false
+    "is_featured": false,
+    "status": "in_progress"
   },
   {
     "id": "5",
@@ -76,6 +80,7 @@
       "CSS3"
     ],
     "image_url": null,
-    "is_featured": false
+    "is_featured": false,
+    "status": "in_progress"
   }
 ]

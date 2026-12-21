@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getApiUrl } from './api';
+import { projectStatus } from '../data/projectFilters';
 import bundledProjects from '../data/projects.json';
 
 // Replace only the original seed summaries superseded by the project READMEs.
@@ -31,7 +32,7 @@ export function useProjects() {
       })
       .then(rows => {
         if (!Array.isArray(rows)) throw new Error('Invalid project response');
-        const unique = new Map(rows.map(row => [row.name, projectSummary(row)]));
+        const unique = new Map(rows.map(row => [row.name, { ...projectSummary(row), status: projectStatus(row) }]));
         if (current) setData({ projects: [...unique.values()], status: 'ready' });
       })
       .catch(() => {

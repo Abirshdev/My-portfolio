@@ -5,7 +5,9 @@ import Icon from './Icon';
 import Dialog from './Dialog';
 import '../styles/projects.css';
 
-import { availableFilters, categories } from '../data/projectFilters';
+import SelectedWork from './projects/SelectedWork';
+import ProjectFilterBar from './projects/ProjectFilterBar';
+import { availableFilters, categories, emptyFilters, filterProjects, statuses, projectStatus } from '../data/projectFilters';
 
 const CaseStudy = lazy(() => import('./projects/CaseStudy'));
 const Architecture = lazy(() => import('./projects/Architecture'));
@@ -49,7 +51,7 @@ function ProjectCard({ project, onProject }) {
       <ProjectArt project={project} />
       <div className="work-copy">
         <span className="eyebrow">{categories[project.category] || project.category}
-          {project.is_featured && ' · Featured'}</span>
+          {' · ' + statuses[projectStatus(project)]}</span>
         <h3><button aria-haspopup="dialog" onClick={() => onProject(project)}>
           {project.name}<Icon name="arrow" size={21} />
         </button></h3>
@@ -98,29 +100,41 @@ export function ProjectDialog({ project, onClose }) {
 }
 
 export default function Projects({ projects, status, retry, onProject }) {
-  const [filter, setFilter] = useState('All');
-  const filters = availableFilters(projects);
-  const current = filters.find(item => item.label === filter) || filters[0];
-  const filtered = projects.filter(current.matches);
+  const [filters, setFilters] = useState(emptyFilters);
+  const groups = availableFilters(projects);
+  const filtered = filterProjects(projects, filters, groups);
+
+  function clear() {
+    setFilters(emptyFilters);
+    document.getElementById('project-search')?.focus();
+  }
+
   return (
     <section id="projects" aria-labelledby="work-title">
       <div className="container">
-        <div className="section-heading">
-          <div><span className="eyebrow">01 / Portfolio</span><h2 id="work-title">Selected work</h2></div>
-          {filters.length > 1 && (
-            <div className="switcher filters" role="group" aria-label="Filter projects">
-              {filters.map(item => <button key={item.label} aria-pressed={current === item}
-                onClick={() => setFilter(item.label)}>{item.label}</button>)}
-            </div>
-          )}
+        <h2 id="work-title" className="sr-only">Projects</h2>
+        <SelectedWork projects={projects} onProject={onProject} onAll={() => setFilters(emptyFilters)} />
+        <div id="all-projects" tabIndex={-1}>
+          <h3>All projects</h3>
+          <ProjectFilterBar filters={filters} groups={groups} onChange={setFilters} />
         </div>
         {status === 'loading' && <p role="status" className="sr-only">Refreshing projects…</p>}
-        {status === 'error' && <p role="alert">Showing the saved project list. Live updates are unavailable. <button className="retry" onClick={retry}>Try again</button></p>}
-        {status === 'ready' && <p role="status" className={filtered.length ? 'sr-only' : ''}>
-          {filtered.length ? filtered.length + (filtered.length === 1 ? ' project shown' : ' projects shown') : 'No projects to display.'}
-        </p>}
-        <div className="work-grid">
-          {filtered.map(item => <ProjectCard key={item.id} project={item} onProject={onProject} />)}
+        {status === 'error' && <p className="work-notice" role="status">Showing saved projects. <button className="retry" onClick={retry}>Refresh list</button></p>}
+        <p role="status" aria-atomic="true" className="sr-only">
+          {filtered.length + (filtered.length === 1 ? ' project shown' : ' projects shown')}
+        </p>
+        <div id="project-results">
+          {filtered.length > 0 ? (
+            <div className="work-grid">
+              {filtered.map(item => <ProjectCard key={item.id} project={item} onProject={onProject} />)}
+            </div>
+          ) : (
+            <div className="project-empty">
+              <h3>No matching projects</h3>
+              <p>Try another name, technology or project status.</p>
+              <button className="btn btn-outline" onClick={clear}>Clear filters</button>
+            </div>
+          )}
         </div>
       </div>
     </section>
