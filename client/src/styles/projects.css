@@ -56,6 +56,16 @@
 .project-dialog .project-art { max-height: min(24dvh, 205px); }
 .project-dialog .project-art img { object-position: 50% 38%; }
 .project-dialog .project-art.graphic svg { width: min(24%, 15dvh); }
+.portfolio-wrapper dialog.project-dialog { width: min(92vw, 740px); max-height: 88dvh; }
+.project-dialog .work-actions:not(:empty) { margin-top: .65rem; border-top: none; padding: 0; border-bottom: 1px solid var(--border); }
+.work-card .work-actions:not(:empty) { gap: .25rem 1.05rem; }
+.case-link { display: inline-flex; align-items: center; gap: .3rem; position: relative; color: var(--primary); min-height: 40px; font-size: .92rem; font-weight: 650; }
+.case-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+.project-dialog .architecture h3 { margin-top: 1.25rem; font-size: 1.08rem; }
+@media (max-width: 400px) {
+  .project-dialog .detail-copy { padding: 1.25rem 1rem; }
+  .project-views button { flex: auto; }
+}
 @media (max-width: 450px) {
   .switcher.project-views button { font-size: .79rem; padding-inline: .55rem; }
   .project-dialog .detail-copy h2 { font-size: 1.62rem; }

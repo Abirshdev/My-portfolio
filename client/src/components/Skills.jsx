@@ -18,11 +18,14 @@ class OrbitBoundary extends Component {
 function SkillGrid({ bindings }) {
   return (
     <div className="skill-grid">
+      <p className="matrix-note">Self-assessed proficiency · Select a tool to see related projects.</p>
       {categories.map(category => (
         <div key={category}>
           <h3>{category}</h3>
           <div>{skills.map((skill, i) => skill.category === category && (
-            <button key={skill.name} {...bindings(i)}>{skill.name}</button>
+            <button key={skill.name} {...bindings(i)}><span>{skill.name}</span>
+              <span className="skill-score">{skill.rating != null ? skill.rating + '%' : 'Not rated'}</span>
+            </button>
           ))}</div>
         </div>
       ))}
@@ -83,7 +86,7 @@ export default function Skills({ projects, onProject, view, onView }) {
     <section id="skills" ref={region} aria-labelledby="skills-title">
       <div className="container">
         <div className="section-heading">
-          <div><span className="eyebrow">02 / Toolkit</span><h2 id="skills-title">Skills & technologies</h2></div>
+          <div><span className="eyebrow">02 / Toolkit</span><h2 id="skills-title">Skills &amp; proficiency matrix</h2></div>
           <div className="switcher" role="group" aria-label="Skills display">
             <button aria-pressed={orbit} onClick={() => onView('orbit')}>
               <Icon name="orbit" />3D Orbit
@@ -112,7 +115,7 @@ export default function Skills({ projects, onProject, view, onView }) {
           <aside id="skill-info" aria-label="Skill details" aria-live="polite" aria-atomic="true">
             <span className="eyebrow">{skill.category}</span>
             <h3>{skill.name}</h3>
-            <div className="rating">Proficiency <strong>{skill.rating ? skill.rating + '%' : 'Not rated'}</strong></div>
+            <div className="rating">Self-rating <strong>{skill.rating ? skill.rating + '%' : 'Not rated'}</strong></div>
             <div className="meter" aria-hidden="true">{skill.rating && <span style={{ width: skill.rating + '%' }} />}</div>
             <h4>Projects using {skill.name}</h4>
             {related.map(p => <button key={p.name} onClick={() => onProject(p)}>{p.name}<Icon name="external" /></button>)}

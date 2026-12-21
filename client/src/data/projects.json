@@ -3,7 +3,7 @@
     "id": "1",
     "name": "Smart Hospital Queue Management",
     "category": "fullstack",
-    "description": "Real-time hospital queue system for Ethiopian healthcare. Features queue tracking, department management, doctor/admin dashboards, and SMS notifications.",
+    "description": "A real-time queue for Ethiopian hospitals. Patients track their place while doctors and administrators manage department queues.",
     "live_url": "https://shqms.vercel.app",
     "github_url": "https://github.com/Abirshdev/SHQMS",
     "tags": [
@@ -20,7 +20,7 @@
     "id": "2",
     "name": "Campus PC Entry & Exit Monitoring",
     "category": "fullstack",
-    "description": "MERN stack app for managing PC entry/exit at Bahir Dar University. Admin auth, student registration, and real-time tracking.",
+    "description": "A student and device register for Bahir Dar University, with authenticated staff access and a timestamped gate history.",
     "live_url": "https://campuspcsystem.onrender.com",
     "github_url": "https://github.com/Abirshdev/CampusPCSystem",
     "tags": [
@@ -36,7 +36,7 @@
     "id": "3",
     "name": "Smart Grocery",
     "category": "fullstack",
-    "description": "An intelligent grocery shopping app that helps users manage shopping lists, track items, and streamline their grocery experience with a clean modern UI.",
+    "description": "A grocery storefront with category browsing, a shared cart, checkout, Chapa payment integration and order history.",
     "live_url": "https://smart-grocery-phi.vercel.app/",
     "github_url": "https://github.com/Abirshdev/SmartGrocery",
     "tags": [

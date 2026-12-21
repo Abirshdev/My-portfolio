@@ -9,7 +9,7 @@ export default function CommandPalette({ sections, projects, view, onClose, onPr
   const commands = [
     ...sections.map(([id, label]) => ({ label, group: 'Section', run: () => onJump(id) })),
     { label: 'Open portfolio terminal', group: 'CLI', run: onTerminal },
-    { label: view === 'grid' ? 'Switch skills to 3D orbit' : 'Switch skills to 2D grid',
+    { label: view === 'grid' ? 'Switch skills to 3D orbit' : 'Switch skills to 2D grid and proficiency matrix',
       group: 'View', run: () => onView(view === 'grid' ? 'orbit' : 'grid') },
     ...projects.map(project => ({ label: project.name, group: 'Project', run: () => onProject(project) })),
   ].filter(item => (item.label + ' ' + item.group).toLowerCase().includes(query.toLowerCase().trim()));

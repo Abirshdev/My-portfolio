@@ -27,7 +27,7 @@ function CopyEmail({ email }) {
   </>;
 }
 
-export default function Contact() {
+export default function Contact({ hiring, onHiring }) {
   const profile = useProfile();
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
@@ -57,7 +57,7 @@ export default function Contact() {
             </div>
             <SocialLinks />
           </div>
-          <ContactForm />
+          <ContactForm hiring={hiring} onHiring={onHiring} />
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import '../styles/projects.css';
 
 import { availableFilters, categories } from '../data/projectFilters';
 
+const CaseStudy = lazy(() => import('./projects/CaseStudy'));
 const Architecture = lazy(() => import('./projects/Architecture'));
 
 function ProjectArt({ project }) {
@@ -54,7 +55,11 @@ function ProjectCard({ project, onProject }) {
         </button></h3>
         <p>{project.description}</p>
         <div className="tags">{project.tags?.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
-        <div className="work-actions"><ProjectLinks project={project} /></div>
+        <div className="work-actions">
+          {project.is_featured && <button className="case-link" aria-haspopup="dialog"
+            aria-label={'Case study for ' + project.name} onClick={() => onProject(project)}>Case study <Icon name="arrow" size={16} /></button>}
+          <ProjectLinks project={project} />
+        </div>
       </div>
     </article>
   );
@@ -64,9 +69,9 @@ export function ProjectDialog({ project, onClose }) {
   const [technical, setTechnical] = useState(false);
   return (
     <Dialog label={project.name} className="project-dialog" onClose={onClose}>
-      {!technical && <ProjectArt project={project} />}
+      {!project.is_featured && <ProjectArt project={project} />}
       <div className="detail-copy">
-        <span className="eyebrow">{categories[project.category] || project.category} project</span>
+        <span className="eyebrow">{project.is_featured ? 'Engineering case study' : (categories[project.category] || project.category) + ' project'}</span>
         <h2>{project.name}</h2>
         {project.is_featured && (
           <div className="switcher project-views" role="group" aria-label="Project details view">
@@ -76,15 +81,17 @@ export function ProjectDialog({ project, onClose }) {
             </button>
           </div>
         )}
+        <div className="work-actions"><ProjectLinks project={project} /></div>
         <div id="project-details">
           {technical ? (
             <Suspense fallback={<p role="status">Loading architecture…</p>}><Architecture project={project} /></Suspense>
           ) : <>
-            <p>{project.description}</p>
+            {project.is_featured
+              ? <Suspense fallback={<p role="status">Loading case study…</p>}><CaseStudy project={project} /></Suspense>
+              : <p>{project.description}</p>}
             <div className="tags">{project.tags?.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
           </>}
         </div>
-        <div className="work-actions"><ProjectLinks project={project} /></div>
       </div>
     </Dialog>
   );

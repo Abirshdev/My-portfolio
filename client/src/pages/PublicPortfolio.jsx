@@ -4,7 +4,7 @@ import Hero from '../components/Hero';
 import PortfolioIntro from '../components/3d/PortfolioIntro';
 import { shouldPlayIntro } from '../components/3d/introPlayback';
 import About from '../components/About';
-import Experience from '../components/Experience';
+import Resume from '../components/resume/Resume';
 import Projects, { ProjectDialog } from '../components/Projects';
 import Skills from '../components/Skills';
 import Testimonials from '../components/Testimonials';
@@ -34,15 +34,20 @@ const Terminal = lazy(() => import('../components/terminal/Terminal').catch(() =
   ),
 })));
 
-const sections = [
-  ['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['about', 'About'],
-  ['experience', 'Experience'], ['github', 'GitHub activity'], ['testimonials', 'Reviews'], ['blog', 'Blog'], ['contact', 'Contact'],
+const allSections = [
+  ['home', 'Home'], ['projects', 'Projects'], ['skills', 'Skills'], ['resume', 'Resume / CV'], ['about', 'About'],
+  ['github', 'GitHub activity'], ['testimonials', 'Reviews'], ['blog', 'Blog'], ['contact', 'Contact'],
 ];
+
+const standardSections = allSections.filter(([id]) => id !== 'testimonials');
+const destinations = new Set([...allSections.map(([id]) => id), 'experience']);
 
 export default function PublicPortfolio() {
   const root = useRef(null);
   const { projects, status, retry } = useProjects();
   const content = usePortfolioContent();
+  const sections = content.reviews.length ? allSections : standardSections;
+  const [hiring, setHiring] = useState(false);
   const reduced = useReducedMotion();
   const saveData = Boolean(navigator.connection?.saveData);
   const skipMotion = reduced || saveData;
@@ -64,12 +69,27 @@ export default function PublicPortfolio() {
   const [view, setView] = useState(reduced ? 'grid' : 'orbit');
   useReveals(root);
 
+  useEffect(() => initAnalytics(), []);
+
   useEffect(() => {
     const hash = location.hash.slice(1);
-    if (sections.some(([id]) => id === hash)) {
-      document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
+    if (!destinations.has(hash)) return;
+    // On reload the browser can restore a pixel offset from another viewport
+    // after React mounts. Honor the shared section link once layout settles.
+    let frame;
+    function alignSection() {
+      frame = requestAnimationFrame(() => {
+        if (location.hash === '#' + hash) {
+          document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' });
+        }
+      });
     }
-    return initAnalytics();
+    if (document.readyState === 'complete') alignSection();
+    else window.addEventListener('pageshow', alignSection, { once: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pageshow', alignSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -78,7 +98,7 @@ export default function PublicPortfolio() {
         setTerminalLoaded(true);
         setOverlay('intro');
       } else if (startsInTerminal(location.hash)) openTerminal();
-      else if (sections.some(([id]) => id === location.hash.slice(1))) close();
+      else if (destinations.has(location.hash.slice(1))) close();
     }
     window.addEventListener('hashchange', followLink);
     return () => window.removeEventListener('hashchange', followLink);
@@ -116,6 +136,11 @@ export default function PublicPortfolio() {
     });
   }
 
+  function discussRole() {
+    setHiring(true);
+    jump('contact');
+  }
+
   function openProject(item) {
     setOverlay({ project: item, fromTerminal: terminalOpen });
     trackProjectClick(item.name);
@@ -135,12 +160,12 @@ export default function PublicPortfolio() {
           <Hero />
           <Projects projects={projects} status={status} retry={retry} onProject={openProject} />
           <Skills projects={projects} onProject={openProject} view={view} onView={setView} />
-          <About />
-          <Experience experiences={content.experiences} />
+          <Resume experiences={content.experiences} onHiring={discussRole} onMatrix={() => showSkills('grid')} />
+          <About onHiring={discussRole} />
           <ActivitySection />
-          <Testimonials reviews={content.reviews} />
+          {content.reviews.length > 0 && <Testimonials reviews={content.reviews} />}
           <Blog posts={content.posts} />
-          <Contact />
+          <Contact hiring={hiring} onHiring={setHiring} />
         </main>
         <Footer />
         <ScrollTop />
@@ -150,7 +175,7 @@ export default function PublicPortfolio() {
           <Icon name="terminal" size={20} /><span>Terminal</span><kbd aria-hidden="true">`</kbd>
         </button>
         {overlay === 'intro' && !skipMotion && <PortfolioIntro onFinish={finishIntro} />}
-        {overlay === 'palette' && <CommandPalette sections={sections} projects={projects} view={view}
+        {overlay === 'palette' && <CommandPalette sections={[...sections, ['experience', 'Experience & education']]} projects={projects} view={view}
           onClose={close} onProject={openProject} onJump={jump} onTerminal={openTerminal} onView={showSkills} />}
         {overlay?.project && <ProjectDialog project={overlay.project} onClose={overlay.fromTerminal ? openTerminal : close} />}
         {terminalLoaded && (

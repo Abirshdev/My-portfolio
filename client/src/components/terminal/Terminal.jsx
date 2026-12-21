@@ -3,7 +3,7 @@ import Dialog from '../Dialog';
 import Icon from '../Icon';
 import { useTheme } from '../../context/ThemeContext';
 import { useProfile } from '../../data/profile';
-import { chapters, complete, parseCommand, recall, suggestions, tourStep } from './commands';
+import { chapters as allChapters, complete, parseCommand, recall, suggestions, tourStep } from './commands';
 import { Introduction, Output } from './TerminalContent';
 import './terminal.css';
 
@@ -26,6 +26,7 @@ export default function Terminal({ open, projects, content, onProject, onClose, 
   const intro = welcome && !entries.length;
   const step = entries.at(-1)?.result.step;
   const touring = step != null;
+  const chapters = allChapters.filter(chapter => chapter.command !== 'reviews' || content.reviews.length);
   const lastStep = step === chapters.length - 1;
   const choices = suggestions(input, projects);
   const placeholder = intro ? 'Type tour, all or help…'
@@ -69,6 +70,10 @@ export default function Terminal({ open, projects, content, onProject, onClose, 
     if (result.command === 'exit') return onClose();
     if (result.command === 'open') return onProject(result.project);
     if (result.command === 'skills --3d') return onOrbit();
+    if (result.command === 'resume') return onJump('resume');
+    if (result.id === 'testimonials' && !content.reviews.length) {
+      result.command = 'reviews';
+    }
     if (result.command === 'go') return onJump(result.id);
     if (result.command === 'clear' || result.command === 'intro') {
       setEntries([]);
@@ -83,7 +88,7 @@ export default function Terminal({ open, projects, content, onProject, onClose, 
     }
     const move = result.command === 'next' || result.command === 'back';
     if (move || result.command === 'tour') {
-      const next = tourStep(result.command, step);
+      const next = tourStep(result.command, step, chapters);
       if (move && !touring) result.error = 'Type tour to start a guided visit.';
       else if (next == null) {
         setWelcome(true);
@@ -131,7 +136,7 @@ export default function Terminal({ open, projects, content, onProject, onClose, 
         {entries.map(({ id, text, result }) => (
           <div className="cli-entry" key={id}>
             <div className="cli-echo"><span>{prompt}</span> {text}</div>
-            <Output result={result} projects={projects} profile={profile} content={content}
+            <Output tour={chapters} result={result} projects={projects} profile={profile} content={content}
               onProject={onProject} run={choose} onJump={onJump} />
           </div>
         ))}

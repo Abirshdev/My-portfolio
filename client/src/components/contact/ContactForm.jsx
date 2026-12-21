@@ -2,22 +2,30 @@ import React, { useEffect, useRef, useState } from 'react';
 import { trackContactSubmit } from '../../utils/analytics';
 import { getApiUrl } from '../../utils/api';
 import Icon from '../Icon';
-import { fields, validate } from './validation';
+import { contactFields, contactPayload, emailDraft, validate } from './validation';
+import { useProfile } from '../../data/profile';
 
-const empty = { name: '', email: '', subject: '', message: '' };
+const empty = { name: '', email: '', subject: '', company: '', role: '', message: '' };
 
-export default function ContactForm() {
+export default function ContactForm({ hiring, onHiring }) {
+  const profile = useProfile();
   const [values, setValues] = useState(empty);
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState(null);
   const pending = useRef(null);
-  const errors = validate(values);
+  const fields = contactFields(hiring);
+  const errors = validate(values, hiring);
   const busy = status?.type === 'pending';
 
   useEffect(() => () => {
     pending.current?.abort();
     pending.current = null;
   }, []);
+
+  useEffect(() => {
+    setTouched({});
+    setStatus(previous => previous?.type === 'pending' ? previous : null);
+  }, [hiring]);
 
   function touch(key) {
     setTouched(previous => ({ ...previous, [key]: true }));
@@ -35,6 +43,7 @@ export default function ContactForm() {
     }
 
     const controller = new AbortController();
+    const payload = contactPayload(values, hiring);
     pending.current = controller;
     const timer = setTimeout(() => controller.abort(), 20000);
     setStatus({ type: 'pending', message: 'Sending your message…' });
@@ -42,7 +51,7 @@ export default function ContactForm() {
       const response = await fetch(getApiUrl('/api/messages'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(payload),
         signal: controller.signal,
       });
       if (!response.ok) throw new Error('Submission failed');
@@ -58,7 +67,8 @@ export default function ContactForm() {
       }
     } catch {
       if (pending.current) setStatus({
-        type: 'error', message: 'Delivery could not be confirmed. Your draft is still here. Retry or email me directly.',
+        type: 'error', message: 'Delivery could not be confirmed. Your draft is still here.',
+        draft: emailDraft(profile.email, payload),
       });
     } finally {
       clearTimeout(timer);
@@ -93,14 +103,21 @@ export default function ContactForm() {
   return (
     <div className="contact-form-wrap">
       <form className="contact-form" aria-label="Send a message" aria-busy={busy} onSubmit={submit} noValidate>
+        <div role="group" className="switcher contact-mode" aria-label="Inquiry type">
+          <button type="button" aria-pressed={!hiring} disabled={busy} onClick={() => onHiring(false)}>General</button>
+          <button type="button" aria-pressed={hiring} disabled={busy} onClick={() => onHiring(true)}>Hiring / Role inquiry</button>
+        </div>
         <div className="form-row">{field('name')}{field('email')}</div>
-        {field('subject')}
+        {hiring ? <div className="form-row">{field('company')}{field('role')}</div> : field('subject')}
         {field('message')}
         <button type="submit" className="btn btn-primary" disabled={busy}>
-          <Icon name="send" />{busy ? 'Sending…' : 'Send message'}
+          <Icon name="send" />{busy ? 'Sending…' : hiring ? 'Send role inquiry' : 'Send message'}
         </button>
       </form>
-      <div className={'form-status ' + (status?.type || '')} role="status" aria-atomic="true">{status?.message}</div>
+      <div className={'form-status ' + (status?.type || '')} role="status" aria-atomic="true">
+        {status?.message}
+        {status?.draft && <a className="btn btn-outline" href={status.draft}><Icon name="mail" />Open draft in email</a>}
+      </div>
     </div>
   );
 }

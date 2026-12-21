@@ -36,9 +36,17 @@
 .field-error:not(:empty) { font-size: .83rem; margin-top: .3rem; }
 .form-status:not(:empty) { margin-top: 1rem; font-size: .94rem; }
 .form-status.success { color: var(--primary); }
+.form-status a { display: flex; margin-top: .75rem; }
 .contact-form button:disabled { opacity: .72; }
 .contact-form textarea { display: block; }
 .contact-form :is(input, textarea) { scroll-margin-block: 2rem; }
 @media (max-width: 900px) {
   .copy-toast { bottom: 4.5rem; }
+}
+.contact-mode button { flex: 1 0 auto; }
+.contact-form :is(input, textarea)::placeholder { color: var(--text-3); opacity: 1; }
+.contact-form :is(input, textarea):not([aria-invalid="true"]) { border-color: color-mix(in srgb, var(--text-3) 82%, var(--surface)); }
+@media (max-width: 500px) {
+  .contact-mode { display: grid; grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 1rem; }
 }

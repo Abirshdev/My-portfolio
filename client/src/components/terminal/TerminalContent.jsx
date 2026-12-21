@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { skills } from '../../data/skills';
 import { Portrait } from '../Hero';
 import Icon from '../Icon';
+import DownloadCV from '../resume/DownloadCV';
 import { chapters, help } from './commands';
 
 const GitHubActivity = lazy(() => import('../github/GitHubActivity'));
@@ -21,14 +22,11 @@ export function Introduction({ profile, run }) {
       <div className="cli-portrait" aria-hidden="true"><Portrait name={profile.name} /></div>
       <div className="cli-actions">
         <button onClick={() => run('tour')}><Icon name="play" size={16} />Start tour</button>
+        <button onClick={() => run('resume')}>Resume <Icon name="arrow" size={16} /></button>
         <button onClick={() => run('all')}>Show all <Icon name="down" size={16} /></button>
       </div>
     </div>
   );
-}
-
-function Resume() {
-  return <a href="/Abirsh CV.pdf" download="Abirsh_CV.pdf">Download CV (PDF) ↓</a>;
 }
 
 function SectionContent({ command, profile, projects, content, onProject, run }) {
@@ -49,7 +47,8 @@ function SectionContent({ command, profile, projects, content, onProject, run })
     </>;
     case 'experience': return content.experiences.map(exp =>
       <div key={exp.id} className="cli-item">
-        <strong>{exp.title}</strong><small>{exp.company} · {exp.period}</small><p>{exp.description}</p>
+        <strong>{exp.title}</strong><small>{[exp.type, exp.company, exp.period].filter(Boolean).join(' · ')}</small>
+        {exp.bullets.map(bullet => <p key={bullet}>{bullet}</p>)}
       </div>);
     case 'blog': return content.posts.map(post =>
       <div className="cli-item" key={post.id}>
@@ -67,7 +66,7 @@ function SectionContent({ command, profile, projects, content, onProject, run })
       <a href={'mailto:' + profile.email}>{profile.email}</a>
       {[['GitHub', profile.github_url], ['LinkedIn', profile.linkedin_url], ['Telegram', profile.telegram_url]].map(([label, url]) =>
         <a key={label} href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
-      <Resume />
+      <DownloadCV />
     </div>;
     default: return null;
   }
@@ -87,7 +86,7 @@ function Chapter({ chapter, onJump, ...props }) {
   );
 }
 
-export function Output({ result, ...props }) {
+export function Output({ result, tour, ...props }) {
   if (result.error) return <p className="cli-error">{result.error}</p>;
   switch (result.command) {
     case 'help': return <div className="cli-help">{help.map(([command, description]) =>
@@ -95,11 +94,13 @@ export function Output({ result, ...props }) {
         <b>{command}</b><span>{description}</span>
       </button>)}</div>;
     case 'tour': return <>
-      <div className="cli-progress">Tour · {result.step + 1} / {chapters.length}</div>
-      <Chapter chapter={chapters[result.step]} {...props} />
+      <div className="cli-progress">Tour · {result.step + 1} / {tour.length}</div>
+      <Chapter chapter={tour[result.step]} {...props} />
     </>;
-    case 'all': return chapters.map(chapter => <Chapter key={chapter.id} chapter={chapter} {...props} />);
-    case 'resume': return <div className="cli-links"><Resume /></div>;
+    case 'all': return tour.map(chapter => <Chapter key={chapter.id} chapter={chapter} {...props} />);
+    case 'reviews':
+      if (!props.content.reviews.length) return <p>No published reviews yet. Type projects to explore my work.</p>;
+      return <Chapter chapter={chapters.find(item => item.command === 'reviews')} {...props} />;
     case 'theme': return <p>Switched to {result.theme} mode.</p>;
     default: {
       const chapter = chapters.find(item => item.command === result.command);

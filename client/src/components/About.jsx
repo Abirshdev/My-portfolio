@@ -1,6 +1,7 @@
 import React from 'react';
+import DownloadCV from './resume/DownloadCV';
 
-export default function About() {
+export default function About({ onHiring }) {
   return (
     <section id="about" className="about reveal visible">
       <div className="container">
@@ -63,8 +64,8 @@ export default function About() {
             </div>
 
             <div className="about-actions">
-              <a href="#contact" className="btn btn-primary">Hire Me</a>
-              <a href="/Abirsh CV.pdf" download="Abirsh_CV.pdf" className="btn btn-outline">Download CV</a>
+              <button onClick={onHiring} className="btn btn-primary">Discuss a role</button>
+              <DownloadCV className="btn btn-outline" />
             </div>
           </div>
         </div>

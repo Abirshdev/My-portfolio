@@ -4,9 +4,10 @@ function TestimonialCard({ item }) {
 
   return (
     <div className="testimonial-card">
-      <div className="testimonial-stars">
-        {'★'.repeat(item.rating || 5)}
-      </div>
+      {Number.isInteger(item.rating) && item.rating > 0 && item.rating <= 5 &&
+        <div className="testimonial-stars" role="img" aria-label={item.rating + ' out of 5 stars'}>
+          {'★'.repeat(item.rating)}
+        </div>}
       <p className="testimonial-text">"{item.content}"</p>
       <div className="testimonial-author">
         <div className="testimonial-avatar">{item.avatar_initials}</div>

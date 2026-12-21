@@ -20,12 +20,12 @@ export const help = [
   ['skills', 'List skills by category'],
   ['skills --3d', 'Explore the interactive orbit'],
   ['whoami', 'Read my bio and current focus'],
-  ['experience', 'View work history'],
+  ['experience', 'Browse projects and education'],
   ['github', 'See recent repositories'],
   ['reviews', 'Read testimonials'],
   ['blog', 'Browse articles'],
   ['contact', 'Find email and social links'],
-  ['resume', 'Get my CV'],
+  ['resume', 'Open my resume and download the PDF'],
   ['go', 'Jump to a section of the page'],
   ['theme', 'Switch light and dark mode'],
   ['clear', 'Clear the screen'],
@@ -38,7 +38,7 @@ const aliases = new Map([
   ['portfolio', 'all'], ['browse', 'exit'], ['home', 'intro'], ['previous', 'back'],
 ]);
 const commands = help.map(([command]) => command);
-const destinations = new Map([['home', 'home'], ...chapters.map(item =>
+const destinations = new Map([['home', 'home'], ['resume', 'resume'], ...chapters.map(item =>
   [item.command === 'whoami' ? 'about' : item.command, item.id])]);
 
 export function startsInTerminal(hash) {
@@ -46,11 +46,11 @@ export function startsInTerminal(hash) {
 }
 
 // The last step finishes the tour and returns to the introduction.
-export function tourStep(command, current) {
+export function tourStep(command, current, chaptersInTour = chapters) {
   if (command === 'tour') return 0;
   if (current == null) return null;
   if (command === 'back') return current > 0 ? current - 1 : null;
-  if (command === 'next') return current + 1 < chapters.length ? current + 1 : null;
+  if (command === 'next') return current + 1 < chaptersInTour.length ? current + 1 : null;
   return null;
 }
 

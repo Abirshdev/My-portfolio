@@ -1,0 +1,10 @@
+.case-study h3 { font-size: 1.08rem; margin: 1.4rem 0 .4rem; }
+.case-study p { margin: 0; font-size: .96rem; }
+.case-study strong { color: var(--text); font-weight: 600; }
+.source-proof { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .9rem; color: var(--primary); min-height: 42px; font-weight: 600; }
+.source-proof:hover { text-decoration: underline; }
+.source-proof code { font: 500 .8rem var(--mono); background: var(--bg-2); padding: .15rem .32rem; border-radius: .25rem; }
+.case-study figure { margin: .7rem 0 1.3rem; }
+.case-study figure a { display: block; cursor: zoom-in; }
+.case-study img { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.case-study figcaption { margin-top: .5rem; font-size: .85rem; color: var(--text-3); }

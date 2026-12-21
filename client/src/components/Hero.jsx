@@ -1,6 +1,7 @@
 import React from 'react';
 import { useProfile } from '../data/profile';
 import Icon from './Icon';
+import { resume } from '../data/resume';
 import PortraitPhoto from './PortraitPhoto';
 import StarField from './StarField';
 import SocialLinks from './SocialLinks';
@@ -24,7 +25,7 @@ export function Portrait({ name }) {
         </g>
       </svg>
       <PortraitPhoto name={name} />
-      <div className="availability"><span />Available for work</div>
+      <div className="availability"><span />{resume.availability}</div>
     </div>
   );
 }
@@ -42,7 +43,7 @@ export default function Hero() {
           <p>{profile.focus}</p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">View projects <Icon name="arrow" /></a>
-            <a className="btn btn-outline" href="/Abirsh CV.pdf" download="Abirsh_CV.pdf">Download CV <Icon name="download" /></a>
+            <a className="btn btn-outline" href="#resume">View resume <Icon name="down" /></a>
           </div>
         </div>
         <Portrait name={profile.name} />

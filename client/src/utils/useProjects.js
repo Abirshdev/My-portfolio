@@ -2,6 +2,19 @@ import { useEffect, useState } from 'react';
 import { getApiUrl } from './api';
 import bundledProjects from '../data/projects.json';
 
+// Replace only the original seed summaries superseded by the project READMEs.
+// Edits made in the portfolio dashboard continue to take priority.
+const legacySummaries = [
+  'Real-time hospital queue system for Ethiopian healthcare.',
+  'MERN stack app for managing PC entry/exit at Bahir Dar University.',
+  'An intelligent grocery shopping app that helps users manage shopping lists,',
+];
+function projectSummary(row) {
+  const source = bundledProjects.find(item => item.github_url && item.github_url === row.github_url);
+  return source && legacySummaries.some(start => row.description?.startsWith(start))
+    ? { ...row, description: source.description } : row;
+}
+
 export function useProjects() {
   const [data, setData] = useState({ projects: bundledProjects, status: 'loading' });
   const [attempt, setAttempt] = useState(0);
@@ -18,7 +31,7 @@ export function useProjects() {
       })
       .then(rows => {
         if (!Array.isArray(rows)) throw new Error('Invalid project response');
-        const unique = new Map(rows.map(row => [row.name, row]));
+        const unique = new Map(rows.map(row => [row.name, projectSummary(row)]));
         if (current) setData({ projects: [...unique.values()], status: 'ready' });
       })
       .catch(() => {

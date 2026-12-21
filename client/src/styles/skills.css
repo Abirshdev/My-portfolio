@@ -78,3 +78,14 @@
   .orbit-caption { font-size: .75rem; }
   .orbit-wrap { min-height: 415px; }
 }
+.matrix-note { color: var(--text-2); font-size: .9rem; }
+.skill-grid > div > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr)); }
+.skill-grid button { display: flex; align-items: center; justify-content: space-between; gap: .45rem; min-height: 44px; }
+.skill-score { color: var(--primary); font: 600 .82rem var(--mono); }
+.skill-grid button[data-highlight="true"] .skill-score { color: inherit; }
+@media (max-width: 520px) {
+  .skill-grid { padding: 1rem; }
+  .skill-grid > div > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-grid button { font-size: .86rem; padding: .4rem .55rem; flex-wrap: wrap; }
+  .skill-score { font-size: .76rem; }
+}
