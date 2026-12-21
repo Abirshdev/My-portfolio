@@ -4,7 +4,7 @@ import { getApiUrl } from '../utils/api';
 const defaults = {
   name: 'Abirham Demilew',
   title: 'Full Stack Developer',
-  focus: 'I build full-stack web apps with React and Node.js, from real-time hospital queues to campus access systems.',
+  focus: 'I build React and Node.js applications for hospital queues, campus access and online shopping.',
   bio: 'I specialize in the MERN stack and love solving real-world problems through technology.',
   email: 'abirhamdemilew@gmail.com',
   location: 'Bahir Dar, Ethiopia',

@@ -1,3 +1,5 @@
+import { repoSlug } from '../github/github.js';
+
 export const chapters = [
   { command: 'whoami', title: 'About me', id: 'about' },
   { command: 'projects', title: 'Projects', id: 'projects' },
@@ -16,7 +18,7 @@ export const help = [
   ['next', 'Advance the tour'],
   ['back', 'Go back one step'],
   ['projects', 'List projects and their stacks'],
-  ['open', 'Choose a project by name'],
+  ['open', 'Open a project by name or slug'],
   ['skills', 'List skills by category'],
   ['skills --3d', 'Explore the interactive orbit'],
   ['whoami', 'Read my bio and current focus'],
@@ -42,7 +44,7 @@ const destinations = new Map([['home', 'home'], ['resume', 'resume'], ...chapter
   [item.command === 'whoami' ? 'about' : item.command, item.id])]);
 
 export function startsInTerminal(hash) {
-  return !hash || hash === '#' || hash === '#terminal';
+  return hash === '#terminal';
 }
 
 // The last step finishes the tour and returns to the introduction.
@@ -57,13 +59,24 @@ export function tourStep(command, current, chaptersInTour = chapters) {
 const normalize = value => value.trim().toLowerCase().replace(/[\s_-]+/g, ' ');
 const projectName = value => normalize(value.replace(/^(["'])(.*)\1$/, '$2'));
 
+export function projectSlug(project) {
+  return (project.slug || project.name).toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+}
+
+function matchesProject(project, name, exact = false) {
+  const repo = repoSlug(project.github_url)?.split('/')[1];
+  return [project.name, projectSlug(project), repo].filter(Boolean)
+    .some(value => exact ? projectName(value) === name : projectName(value).includes(name));
+}
+
 export function suggestions(input, projects) {
   const text = input.trimStart().toLowerCase();
   if (!text) return ['help', 'projects', 'skills', 'experience', 'github', 'contact', 'resume'];
   if (/^go\s/.test(text)) return [...destinations.keys()].map(key => 'go ' + key).filter(cmd => cmd.startsWith(text));
   if (/^open\s/.test(text)) {
     const query = normalize(text.slice(5));
-    return projects.filter(project => normalize(project.name).includes(query))
+    return projects.filter(project => matchesProject(project, query))
       .map(project => 'open ' + project.name);
   }
   return [...commands, ...aliases.keys()].filter(cmd => cmd.startsWith(text));
@@ -90,9 +103,8 @@ export function parseCommand(input, projects) {
   if (lower === 'open' || lower.startsWith('open ')) {
     const name = projectName(text.slice(5));
     if (!name) return { error: 'Use open followed by a project name. Try projects to see the list.' };
-    const exact = projects.find(project => projectName(project.name) === name);
-    if (exact) return { command: 'open', project: exact };
-    const matches = projects.filter(project => projectName(project.name).includes(name));
+    const exact = projects.filter(project => matchesProject(project, name, true));
+    const matches = exact.length ? exact : projects.filter(project => matchesProject(project, name));
     if (matches.length === 1) return { command: 'open', project: matches[0] };
     if (matches.length) return { error: 'More than one match. Choose ' + matches.map(p => p.name).join(' or ') + '.' };
     return { error: 'Project not found. Try projects to see the list.' };

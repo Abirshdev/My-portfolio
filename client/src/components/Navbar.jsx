@@ -3,7 +3,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useMedia } from '../utils/useMotion';
 import Icon from './Icon';
 
-export default function Navbar({ sections, onSearch, onProjects }) {
+export default function Navbar({ sections, onSearch, onProjects, onTerminal }) {
   const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState('home');
   const [open, setOpen] = useState(false);
@@ -37,6 +37,10 @@ export default function Navbar({ sections, onSearch, onProjects }) {
           <span>Abirham<span className="brand-dot">.</span></span>
         </a>
         <div className="nav-tools">
+          <button type="button" className="icon-btn nav-terminal" aria-label="Open portfolio terminal"
+            aria-haspopup="dialog" onClick={() => { setOpen(false); onTerminal(); }}>
+            <Icon name="terminal" size={20} />
+          </button>
           <button className="search-btn" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k"
             title="Search portfolio" onClick={() => { setOpen(false); onSearch(); }}>
             <Icon name="search" size={16} /><kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd>

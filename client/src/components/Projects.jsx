@@ -21,7 +21,7 @@ export function ProjectDialog({ project, onClose }) {
           <div className="switcher project-views" role="group" aria-label="Project details view">
             <button aria-pressed={!technical} aria-controls="project-details" onClick={() => setTechnical(false)}>Overview</button>
             <button aria-pressed={technical} aria-controls="project-details" onClick={() => setTechnical(true)}>
-              Tech &amp; Architecture
+              Architecture &amp; trade-offs
             </button>
           </div>
         )}

@@ -5,7 +5,7 @@ export const resume = {
   filename: 'Abirham-Demilew-CV.pdf',
   availability: 'Available for work',
   roles: [],
-  workPreference: '',
+  workPreference: 'Open to remote work',
   stack: ['React', 'Node.js', 'Express', 'MongoDB'],
 };
 
@@ -18,15 +18,15 @@ export const background = [
     bullets: ['Studying programming, computer networks and systems fundamentals.'],
   },
   {
-    id: 'grocery', type: 'Project', title: 'Smart Grocery', period: 'Jul 2026',
+    id: 'grocery', type: 'Solo project', title: 'Smart Grocery', period: 'Jul 2026',
     bullets: ['Connected the shopping cart and checkout to the order API.', 'Integrated Chapa payment handling into the checkout flow.'],
   },
   {
-    id: 'hospital', type: 'Project', title: 'Smart Hospital Queue Management', period: 'May 2026',
+    id: 'hospital', type: 'Solo project', title: 'Smart Hospital Queue Management', period: 'May 2026',
     bullets: ['Built department queues with live updates for patients and doctors.', 'Configured the React deployment and cross-origin access to the API.'],
   },
   {
-    id: 'campus', type: 'University project', title: 'Campus PC Entry & Exit Monitoring', period: 'Apr 2026',
+    id: 'campus', type: 'Team project', title: 'Campus PC Entry & Exit Monitoring', period: 'Apr 2026',
     company: 'Bahir Dar University',
     bullets: ['Co-developed a device register and timestamped gate history with Getanew.', 'Worked on server startup and MongoDB connection handling.'],
   },

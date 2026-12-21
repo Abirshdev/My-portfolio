@@ -88,10 +88,10 @@ export default function Skills({ projects, onProject, view, onView }) {
         <div className="section-heading">
           <div><span className="eyebrow">02 / Toolkit</span><h2 id="skills-title">Skills &amp; proficiency matrix</h2></div>
           <div className="switcher" role="group" aria-label="Skills display">
+            <button aria-pressed={!orbit} onClick={() => onView('grid')}><Icon name="grid" />2D Grid</button>
             <button aria-pressed={orbit} onClick={() => onView('orbit')}>
               <Icon name="orbit" />3D Orbit
             </button>
-            <button aria-pressed={!orbit} onClick={() => onView('grid')}><Icon name="grid" />2D Grid</button>
           </div>
         </div>
         {failed && !orbit && <p className="fallback-note" role="status">3D is unavailable here. All skills are available in the grid.</p>}

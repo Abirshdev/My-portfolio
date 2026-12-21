@@ -14,6 +14,7 @@ const paths = {
   external: 'M6 18 18 6M6 6h12v12',
   down: 'M12 3v17m-6-6 6 6 6-6',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  print: 'M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1',
   menu: 'M3 7h18M3 17h18',
   close: 'M5 5l14 14M5 19 19 5',
   search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',

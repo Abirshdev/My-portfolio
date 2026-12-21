@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildTimeline, publicReviews, resume } from '../src/data/resume.js';
 import { studyFor } from '../src/data/caseStudies.js';
-import { parseCommand } from '../src/components/terminal/commands.js';
+import { complete, parseCommand, projectSlug } from '../src/components/terminal/commands.js';
 import { validate, contactPayload, emailDraft } from '../src/components/contact/validation.js';
 
 const file = path => readFileSync(new URL('../' + path, import.meta.url));
@@ -74,23 +74,44 @@ test('delivery fallback keeps the draft and encodes mail parameters', () => {
   assert.equal(draft.searchParams.has('bcc'), false);
 });
 
-test('gold and secondary text maintain 4.5 to 1 contrast in both themes', () => {
+test('all public project slugs open the corresponding modal, including the campus title with punctuation', () => {
+  for (const project of projects) {
+    const command = 'open ' + projectSlug(project);
+    assert.equal(parseCommand(command, projects).project, project);
+    assert.equal(complete(command, projects), 'open ' + project.name);
+  }
+  assert.equal(parseCommand('open campus-pc-entry-exit-monitoring', projects).project.name, 'Campus PC Entry & Exit Monitoring');
+  assert.equal(parseCommand('open shqms', projects).project.name, 'Smart Hospital Queue Management');
+  assert.match(parseCommand('open smart', projects).error, /More than one/);
+});
+
+test('remote preference and project ownership reflect the confirmed public profile', () => {
+  assert.equal(resume.workPreference, 'Open to remote work');
+  for (const project of projects.filter(item => item.is_featured)) {
+    assert.match(studyFor(project).type, project.name.startsWith('Campus') ? /^Team project/ : /^Solo project/);
+  }
+});
+
+test('gold text reaches 7:1 and secondary text reaches 4.5:1 in both themes', () => {
   const css = file('src/styles/portfolio.css').toString();
   const themes = [...css.matchAll(/:root[^{}]*\{([^}]*--primary:[^}]+)\}/g)];
   assert.equal(themes.length, 2);
   for (const [, variables] of themes) {
     function luminance(key) {
-      const color = variables.match(new RegExp('--' + key + ': #([a-f0-9]{6})'))[1];
+      const color = key.startsWith('#') ? key.slice(1) : variables.match(new RegExp('--' + key + ': #([a-f0-9]{6})'))[1];
       return color.match(/../g).reduce((sum, channel, i) => {
         const c = parseInt(channel, 16) / 255;
         return sum + [.2126, .7152, .0722][i] * (c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
       }, .05);
     }
-    for (const fg of ['primary', 'text-2', 'text-3']) {
+    for (const fg of ['primary', 'primary-dark', 'text-2', 'text-3']) {
       for (const bg of ['bg', 'bg-2', 'bg-3', 'surface', 'surface-2']) {
         const ratio = luminance(fg) / luminance(bg);
-        assert.ok(Math.max(ratio, 1 / ratio) >= 4.5, fg + ' on ' + bg);
+        assert.ok(Math.max(ratio, 1 / ratio) >= (fg.startsWith('primary') ? 7 : 4.5), fg + ' on ' + bg);
       }
     }
+    const fill = css.match(/--gold:\s*(#[a-f0-9]{6})/)[1];
+    const ink = css.match(/\.btn-primary,[^{]+\{[^}]* color:\s*(#[a-f0-9]{6})/)[1];
+    assert.ok(luminance(fill) / luminance(ink) >= 7);
   }
 });

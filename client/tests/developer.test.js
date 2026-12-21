@@ -83,9 +83,9 @@ test('GitHub deduplicates requests, shares public stats and serves stale results
   assert.equal(calls.length, count);
 });
 
-test('root visits always start with the intro and section links bypass it', () => {
-  for (const hash of ['', '#terminal', '', '#']) assert.equal(startsInTerminal(hash), true);
-  for (const hash of ['#main', '#home', ...chapters.map(item => '#' + item.id)]) {
+test('the terminal is opt-in and never covers a recruiter landing or a section link', () => {
+  assert.equal(startsInTerminal('#terminal'), true);
+  for (const hash of ['', '#', '#main', '#home', '#all-projects', '#resume', ...chapters.map(item => '#' + item.id)]) {
     assert.equal(startsInTerminal(hash), false);
   }
 });

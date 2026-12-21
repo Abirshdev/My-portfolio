@@ -2,11 +2,10 @@ import { repoSlug } from '../components/github/github.js';
 import { previewFor } from './projectPreviews.js';
 
 // Match by repository, as project IDs differ between Supabase and the bundled list.
-// Only claim individual work supported by commits. Leave solo/team labels open
-// where repository history alone cannot establish the scope of collaboration.
+// Collaboration scope is confirmed by the author. Each contribution links to code.
 const studies = {
   'abirshdev/shqms': {
-    type: 'Full-stack development',
+    type: 'Solo project · Full-stack development',
     problem: 'Patients need to see their place in a department queue. Doctors need to call the next person without losing track of who is waiting.',
     contribution: 'I built the queue and dashboard workflow and connected the deployed React client to the Express API, including cross-origin configuration.',
     flow: ['Patient check-in', 'Department queue', 'Doctor dashboard'],
@@ -30,7 +29,7 @@ const studies = {
     commit: '2f51718d1d7098b790f66f1078228cd535ffe688', proof: 'Server and database changes',
   },
   'abirshdev/smartgrocery': {
-    type: 'Full-stack development',
+    type: 'Solo project · Full-stack development',
     problem: 'Shoppers need to compare groceries by category, keep their selections as they browse and review the order after checkout.',
     contribution: 'I worked on the shopping cart and checkout and integrated Chapa across the order model, payment routes and payment result page.',
     flow: ['Product catalog', 'Cart & checkout', 'Payments & orders'],

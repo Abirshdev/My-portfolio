@@ -60,7 +60,7 @@ export default function PublicPortfolio() {
     if (shouldPlayIntro(location.hash, reduced, saveData)) return 'intro';
     return startsInTerminal(location.hash) ? 'terminal' : null;
   });
-  // Fetch the terminal in parallel so that skipping never waits on Three.js.
+  // Only fetch the optional terminal for explicit visits and shortcuts.
   const [terminalLoaded, setTerminalLoaded] = useState(overlay != null);
   const finishIntro = useCallback(() => {
     setOverlay(current => current === 'intro' ? 'terminal' : current);
@@ -71,7 +71,7 @@ export default function PublicPortfolio() {
     setTerminalLoaded(true);
     setOverlay('terminal');
   };
-  const [view, setView] = useState(reduced ? 'grid' : 'orbit');
+  const [view, setView] = useState('grid');
   useReveals(root);
 
   useEffect(() => initAnalytics(), []);
@@ -105,7 +105,7 @@ export default function PublicPortfolio() {
         setTerminalLoaded(true);
         setOverlay('intro');
       } else if (startsInTerminal(location.hash)) openTerminal();
-      else if (destinations.has(location.hash.slice(1))) close();
+      else if (!location.hash || destinations.has(location.hash.slice(1))) close();
     }
     window.addEventListener('hashchange', followLink);
     return () => window.removeEventListener('hashchange', followLink);
@@ -164,7 +164,8 @@ export default function PublicPortfolio() {
     <ProfileProvider>
       <div className="portfolio-wrapper" ref={root}>
         <a className="skip-link" href="#main">Skip to content</a>
-        <Navbar sections={sections} onSearch={() => setOverlay('palette')} onProjects={showAllProjects} />
+        <Navbar sections={sections} onSearch={() => setOverlay('palette')}
+          onProjects={showAllProjects} onTerminal={openTerminal} />
         <main id="main">
           <Hero onProjects={showAllProjects} />
           <Projects projects={projects} status={status} retry={retry} onProject={openProject}

@@ -26,7 +26,7 @@ export default function Architecture({ project }) {
   const note = studyFor(project);
   return (
     <div className="architecture">
-      <h3>Architecture &amp; tech decisions</h3>
+      <h3>Architecture &amp; trade-offs</h3>
       {note && <>
         <ol aria-label="System flow" className="system-flow">
           {note.flow.map(step => <li key={step}>{step}</li>)}

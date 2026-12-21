@@ -44,13 +44,13 @@ test('WebGL detection handles missing contexts, blocked contexts, and releases i
   assert.equal(released, true);
 });
 
-test('3D intro runs only on the main link and respects reduced motion and data saver', () => {
-  assert.equal(shouldPlayIntro('', false, false), true);
-  for (const hash of ['#projects', '#home', '#terminal', '#skills', '#contact']) {
+test('3D intro only plays on request and respects reduced motion and data saver', () => {
+  assert.equal(shouldPlayIntro('#intro', false, false), true);
+  for (const hash of ['', '#', '#projects', '#home', '#terminal', '#skills', '#contact', '#resume']) {
     assert.equal(shouldPlayIntro(hash, false, false), false);
   }
-  assert.equal(shouldPlayIntro('', true, false), false);
-  assert.equal(shouldPlayIntro('', false, true), false);
+  assert.equal(shouldPlayIntro('#intro', true, false), false);
+  assert.equal(shouldPlayIntro('#intro', false, true), false);
 });
 
 test('portrait stays square and inside the source image at either resolution', () => {

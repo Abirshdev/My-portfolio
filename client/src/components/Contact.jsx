@@ -1,31 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useProfile } from '../data/profile';
 import SocialLinks from './SocialLinks';
 import Icon from './Icon';
 import ContactForm from './contact/ContactForm';
+import CopyEmail from './contact/CopyEmail';
 import './contact/contact.css';
-
-function CopyEmail({ email }) {
-  const [toast, setToast] = useState('');
-  const timer = useRef();
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setToast('Email copied to clipboard.');
-    } catch {
-      setToast('Copy unavailable. Select the email address to copy it.');
-    }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(''), 3200);
-  }
-
-  return <>
-    <button type="button" className="copy-email" onClick={copy}><Icon name="copy" size={16} />Copy email</button>
-    <span role="status" className={toast ? 'copy-toast' : 'sr-only'}>{toast}</span>
-  </>;
-}
 
 export default function Contact({ hiring, onHiring }) {
   const profile = useProfile();

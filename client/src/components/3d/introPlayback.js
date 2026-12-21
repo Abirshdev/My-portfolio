@@ -1,6 +1,6 @@
 // Keep the animation optional. A section URL should always take priority.
 export function shouldPlayIntro(hash, reduced, saveData) {
-  return !reduced && !saveData && (!hash || hash === '#');
+  return hash === '#intro' && !reduced && !saveData;
 }
 
 export const durationMs = 3200;

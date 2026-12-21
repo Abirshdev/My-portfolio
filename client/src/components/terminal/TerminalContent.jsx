@@ -3,7 +3,8 @@ import { skills } from '../../data/skills';
 import { Portrait } from '../Hero';
 import Icon from '../Icon';
 import DownloadCV from '../resume/DownloadCV';
-import { chapters, help } from './commands';
+import { chapters, help, projectSlug } from './commands';
+import { resume } from '../../data/resume';
 
 const GitHubActivity = lazy(() => import('../github/GitHubActivity'));
 const groups = [...new Set(skills.map(skill => skill.category))];
@@ -16,7 +17,7 @@ export function Introduction({ profile, run }) {
       <div className="cli-copy">
         <div className="cli-greeting"><span aria-hidden="true">›</span> Hi, I’m</div>
         <h3>{first} <em>{family.join(' ')}.</em></h3>
-        <p className="cli-role">{profile.title} <span>·</span> {profile.location}</p>
+        <p className="cli-role">{[profile.title, profile.location, resume.workPreference].filter(Boolean).join(' · ')}</p>
         <p className="cli-focus">{profile.focus}</p>
       </div>
       <div className="cli-portrait" aria-hidden="true"><Portrait name={profile.name} /></div>
@@ -33,12 +34,14 @@ function SectionContent({ command, profile, projects, content, onProject, run })
   switch (command) {
     case 'whoami': return <>
       <strong>{profile.name} · {profile.title} · {profile.location}</strong>
+      <p>{[resume.availability, resume.workPreference].filter(Boolean).join(' · ')}</p>
       <p>{profile.focus}</p><p>{profile.bio}</p>
     </>;
     case 'projects': return projects.length ? projects.map(project =>
       <div key={project.name} className="cli-project">
         <button aria-haspopup="dialog" onClick={() => onProject(project)}>{project.name} ↗</button>
         <p>{project.description}</p><small>{project.tags?.join(' · ')}</small>
+        <code>open {projectSlug(project)}</code>
       </div>) : <p>No projects available.</p>;
     case 'skills': return <>
       <dl className="cli-pairs">{groupedSkills.map(([key, value]) =>

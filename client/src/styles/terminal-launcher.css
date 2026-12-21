@@ -32,8 +32,18 @@
   .terminal-launcher span, .terminal-launcher kbd, .portfolio-wrapper .scroll-top { display: none; }
   .portfolio-wrapper .footer { padding-bottom: 5rem; }
 }
+@media (min-width: 621px) {
+  .nav-tools .nav-terminal { display: none; }
+}
 @media (max-width: 620px) {
-  .portfolio-wrapper:has(.contact-form:focus-within) .terminal-launcher { visibility: hidden; }
+  .terminal-launcher { display: none; }
+  .nav-tools .nav-terminal { color: var(--primary); }
+}
+@media (max-width: 365px) {
+  .nav-inner .nav-tools { gap: 0; }
+  .nav-tools :is(.icon-btn, .search-btn) { width: 36px; padding: 0; }
+  .nav-inner .wordmark { gap: .3rem; font-size: 1rem; }
+  .nav-inner .wordmark img { width: 30px; height: 30px; }
 }
 .terminal-loading {
   position: fixed;

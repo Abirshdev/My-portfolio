@@ -1,0 +1,46 @@
+#resume .cv-print-summary, #resume .cv-print-site { display: none; }
+
+@media print {
+  @page { size: auto; margin: 14mm 15mm; }
+
+  html:has(#resume), body:has(#resume) {
+    color-scheme: light; background: white; color: #171612; overflow: visible !important;
+    scrollbar-gutter: auto; font: 10pt/1.35 'Segoe UI', Arial, sans-serif;
+  }
+  .portfolio-wrapper > :not(main), .portfolio-wrapper main > :not(#resume),
+  #resume .cv-actions, #resume button, #resume svg, #resume .eyebrow,
+  #resume .cv-entry::before, #resume dd::before { display: none !important; }
+  .portfolio-wrapper main > section#resume[aria-labelledby] {
+    --bg: white; --surface: white; --primary: #543906; --text: #171612;
+    --text-2: #26251f; --border: #bcb6a9; --bg-3: white;
+    border: 0; padding: 0; margin: 0; background: white; color: var(--text);
+    opacity: 1 !important; transform: none !important; transition: none;
+  }
+  #resume .container { width: 100%; max-width: none; }
+  #resume .section-heading { display: block; margin: 0; }
+  #resume-title { font-size: 23pt; margin: 0 0 4pt; }
+  #resume .cv-print-summary { display: block; margin-bottom: 9pt; }
+  #resume .cv-strip {
+    display: grid; grid-template-columns: 1fr 1.3fr 1fr 1.55fr;
+    background: white; gap: 10pt; border: solid #866730; border-width: 1pt 0;
+    padding: 6pt 0; border-radius: 0; break-inside: avoid;
+  }
+  #resume .cv-strip > div { display: block; padding: 0; }
+  #resume dt, #resume .cv-date span { font-size: 8pt; margin: 0 0 2pt; letter-spacing: .04em; }
+  #resume dd, #resume .cv-date { font-size: 9pt; line-height: 1.3; }
+  #resume .cv-links { display: grid; grid-template-columns: .95fr 1.4fr; gap: 2pt 12pt; margin: 8pt 0; }
+  #resume .cv-links a { display: block; min-height: 0; font-size: 8.6pt; text-decoration: none; }
+  #resume .cv-links a[href^="http"]::after { content: '  ' attr(href); font-weight: 400; color: var(--text); }
+  #resume #experience { margin: 8pt 0 0; padding-top: 7pt; }
+  #resume #experience-title { font-size: 13pt; margin-bottom: 5pt; break-after: avoid; }
+  #resume .cv-timeline > li {
+    display: grid; grid-template-columns: 24% 1fr; border: none; margin: 0;
+    padding: 8pt 0; break-inside: avoid;
+  }
+  #resume .cv-date { display: block; padding: 1pt 8pt 0 0; }
+  #resume .cv-entry { border: 0; padding: 0; }
+  #resume .cv-entry h4 { font-size: 11pt; line-height: 1.25; }
+  #resume .cv-entry ul { margin: 3pt 0 0 13pt; max-width: none; list-style: disc; }
+  #resume .tags { margin-top: 3pt; }
+  #resume .tag { font-size: 8pt; padding: 0; }
+}

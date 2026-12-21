@@ -5,6 +5,7 @@ import Icon from '../Icon';
 import Experience from '../Experience';
 import DownloadCV from './DownloadCV';
 import './resume.css';
+import './print.css';
 
 export default function Resume({ experiences, onHiring, onMatrix }) {
   const profile = useProfile();
@@ -23,9 +24,13 @@ export default function Resume({ experiences, onHiring, onMatrix }) {
           </div>
           <div className="cv-actions">
             <DownloadCV className="btn btn-primary" />
+            <button type="button" className="btn btn-outline" onClick={() => window.print()}>
+              <Icon name="print" size={17} />Print / Save PDF
+            </button>
             <button className="btn btn-outline" onClick={onHiring}>Discuss a role <Icon name="arrow" /></button>
           </div>
         </div>
+        <p className="cv-print-summary">{profile.focus}</p>
         <dl className="cv-strip">
           {facts.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
         </dl>
@@ -33,6 +38,7 @@ export default function Resume({ experiences, onHiring, onMatrix }) {
           <a href={profile.github_url}>GitHub <Icon name="external" size={16} /></a>
           <a href={profile.linkedin_url}>LinkedIn <Icon name="external" size={16} /></a>
           <a href={'mailto:' + profile.email}><Icon name="mail" size={16} />{profile.email}</a>
+          <a className="cv-print-site" href={document.querySelector('link[rel="canonical"]')?.href || location.origin}>Portfolio</a>
           <button onClick={onMatrix}><Icon name="grid" size={16} />Skills matrix</button>
         </div>
         <Experience experiences={experiences} />

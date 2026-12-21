@@ -5,6 +5,7 @@ import { resume } from '../data/resume';
 import PortraitPhoto from './PortraitPhoto';
 import StarField from './StarField';
 import SocialLinks from './SocialLinks';
+import CopyEmail from './contact/CopyEmail';
 import '../styles/hero.css';
 
 export function Portrait({ name }) {
@@ -32,24 +33,29 @@ export function Portrait({ name }) {
 
 export default function Hero({ onProjects }) {
   const profile = useProfile();
-  const [given, ...family] = profile.name.split(/\s+/);
+  const role = profile.title.split(/\s+/);
+  const specialty = role.pop();
   return (
     <section id="home" aria-labelledby="hero-title">
       <StarField />
       <div className="container hero-layout">
         <div className="intro">
-          <span className="eyebrow"><i />{profile.title}</span>
-          <h1 id="hero-title">{given}{family.length > 0 && <><br /><em>{family.join(' ')}</em></>}<span>.</span></h1>
+          <span className="eyebrow"><i />{profile.name}</span>
+          <h1 id="hero-title">{role.length > 0 && <>{role.join(' ')} <br /></>}<em>{specialty}</em><span>.</span></h1>
           <p>{profile.focus}</p>
+          <div className="hero-location">
+            <span><Icon name="pin" size={16} />{profile.location}</span>
+            {resume.workPreference && <span>{resume.workPreference}</span>}
+          </div>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#all-projects" onClick={onProjects}>View projects <Icon name="arrow" /></a>
-            <a className="btn btn-outline" href="#resume">View resume <Icon name="down" /></a>
+            <a className="btn btn-outline" href="#resume">Resume / CV <Icon name="down" /></a>
           </div>
         </div>
         <Portrait name={profile.name} />
         <div className="hero-foot">
           <SocialLinks />
-          <span><Icon name="pin" size={16} />{profile.location}</span>
+          <CopyEmail email={profile.email} />
         </div>
       </div>
       <a className="scroll-cue" href="#projects" aria-label="Scroll to projects"><Icon name="down" size={19} /></a>

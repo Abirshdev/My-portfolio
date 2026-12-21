@@ -1,3 +1,7 @@
+.email-action input {
+  display: block; max-width: 100%; width: 15rem; margin-top: .45rem; padding: .5rem;
+  border: 1px solid var(--primary); border-radius: 8px; background: var(--surface); color: var(--text);
+}
 .copy-email {
   display: flex;
   align-items: center;

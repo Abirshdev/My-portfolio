@@ -218,3 +218,4 @@
   .cli-input label { font-size: 0; }
   .cli-input label::after { content: "~$"; font-size: .88rem; }
 }
+.cli-project code { display: block; margin-top: .3rem; color: var(--cli-gold); overflow-wrap: anywhere; }
