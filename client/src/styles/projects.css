@@ -43,12 +43,20 @@
 .work-actions:not(:empty) { margin-top: 1.35rem; padding-top: .6rem; border-top: 1px solid var(--border); gap: 1.4rem; }
 .work-actions a, .retry { color: var(--primary); font-size: .92rem; font-weight: 600; position: relative; min-height: 40px; gap: .28rem; }
 .work-actions a:hover, .retry:hover { text-decoration: underline; text-underline-offset: .25em; }
-.project-dialog .project-art { max-height: 32dvh; }
-.project-dialog .graphic svg { width: min(28%, 18dvh); }
 .detail-copy { padding: clamp(1.4rem, 4vw, 2rem); }
 .project-dialog .detail-copy h2 { font-size: clamp(1.75rem, 4vw, 2.35rem); }
 .detail-copy p { margin-block: 1rem; color: var(--text-2); }
 @media (max-width: 620px) {
   .work-copy { padding: 1.25rem; }
   .work-grid { grid-template-columns: 1fr; }
+}
+.project-views { margin-top: 1.1rem; }
+.switcher.project-views button { font-size: .84rem; padding: .45rem .85rem; }
+.project-dialog .detail-copy > .eyebrow { padding-right: 2rem; }
+.project-dialog .project-art { max-height: min(24dvh, 205px); }
+.project-dialog .project-art img { object-position: 50% 38%; }
+.project-dialog .project-art.graphic svg { width: min(24%, 15dvh); }
+@media (max-width: 450px) {
+  .switcher.project-views button { font-size: .79rem; padding-inline: .55rem; }
+  .project-dialog .detail-copy h2 { font-size: 1.62rem; }
 }

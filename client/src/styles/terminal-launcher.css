@@ -1,0 +1,29 @@
+.terminal-launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 1.3rem;
+  gap: .65rem;
+  min-height: 46px;
+  padding: 0 .8rem 0 1rem;
+  border: 1px solid #917441;
+  border-radius: 13px;
+  color: #f4d398;
+  background: #1c1916;
+  font: 600 .85rem var(--mono);
+  box-shadow: 0 6px 24px #0002;
+  z-index: 40;
+  transition: transform .2s, background .2s;
+}
+.terminal-launcher:hover { background: #30281c; border-color: var(--gold); }
+.terminal-launcher kbd { font-size: .89rem; border-radius: 5px; padding: .15rem .38rem; background: #383027; }
+@media (max-width: 900px) {
+  .terminal-launcher { left: auto; right: .85rem; bottom: max(.85rem, env(safe-area-inset-bottom)); width: 46px; padding: 0; }
+  .terminal-launcher span, .terminal-launcher kbd, .portfolio-wrapper .scroll-top { display: none; }
+  .portfolio-wrapper .footer { padding-bottom: 5rem; }
+}
+@media (max-width: 620px) {
+  .portfolio-wrapper:has(.contact-form:focus-within) .terminal-launcher { visibility: hidden; }
+}

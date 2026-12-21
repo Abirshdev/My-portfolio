@@ -1,10 +1,11 @@
 import React from 'react';
+import { useProfile } from '../data/profile';
 import Icon from './Icon';
 import StarField from './StarField';
 import SocialLinks from './SocialLinks';
 import '../styles/hero.css';
 
-function Portrait() {
+function Portrait({ name }) {
   return (
     <div className="portrait">
       <svg className="orbital-art" viewBox="0 0 500 500" fill="none" aria-hidden="true">
@@ -24,7 +25,7 @@ function Portrait() {
       <picture>
         <source type="image/webp" srcSet="/portrait-480.webp 480w, /portrait-880.webp 880w"
           sizes="(max-width: 720px) 55vw, 400px" />
-        <img src="/profile.jpg" width="880" height="813" alt="Abirham Demilew" fetchpriority="high" />
+        <img src="/profile.jpg" width="880" height="813" alt={name} fetchpriority="high" />
       </picture>
       <div className="availability"><span />Available for work</div>
     </div>
@@ -32,23 +33,25 @@ function Portrait() {
 }
 
 export default function Hero() {
+  const profile = useProfile();
+  const [given, ...family] = profile.name.split(/\s+/);
   return (
     <section id="home" aria-labelledby="hero-title">
       <StarField />
       <div className="container hero-layout">
         <div className="intro">
-          <span className="eyebrow"><i />Full Stack Developer</span>
-          <h1 id="hero-title">Abirham<br /><em>Demilew</em><span>.</span></h1>
-          <p>I build full-stack web apps with React and Node.js, from real-time hospital queues to campus access systems.</p>
+          <span className="eyebrow"><i />{profile.title}</span>
+          <h1 id="hero-title">{given}{family.length > 0 && <><br /><em>{family.join(' ')}</em></>}<span>.</span></h1>
+          <p>{profile.focus}</p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">View projects <Icon name="arrow" /></a>
             <a className="btn btn-outline" href="/Abirsh CV.pdf" download="Abirsh_CV.pdf">Download CV <Icon name="download" /></a>
           </div>
         </div>
-        <Portrait />
+        <Portrait name={profile.name} />
         <div className="hero-foot">
           <SocialLinks />
-          <span><Icon name="pin" size={16} />Bahir Dar, Ethiopia</span>
+          <span><Icon name="pin" size={16} />{profile.location}</span>
         </div>
       </div>
       <a className="scroll-cue" href="#projects" aria-label="Scroll to projects"><Icon name="down" size={19} /></a>

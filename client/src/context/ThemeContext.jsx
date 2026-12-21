@@ -4,14 +4,16 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('pf_theme');
-    if (saved) return saved;
+    try {
+      const saved = localStorage.getItem('pf_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch { /* Storage may be blocked. Use the system preference. */ }
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('pf_theme', theme);
+    try { localStorage.setItem('pf_theme', theme); } catch { /* Keep this tab's theme in memory. */ }
   }, [theme]);
 
   const toggleTheme = () => {

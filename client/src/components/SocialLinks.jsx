@@ -1,10 +1,13 @@
 import React from 'react';
 
+import { useProfile } from '../data/profile';
+
 export default function SocialLinks() {
+  const profile = useProfile();
   return (
     <div className="social-links">
       <a
-        href="https://github.com/Abirshdev"
+        href={profile.github_url}
         aria-label="GitHub"
         target="_blank"
         rel="noopener noreferrer"
@@ -15,7 +18,7 @@ export default function SocialLinks() {
         </svg>
       </a>
       <a
-        href="https://www.linkedin.com/in/abirham-demilew-68b690388"
+        href={profile.linkedin_url}
         aria-label="LinkedIn"
         target="_blank"
         rel="noopener noreferrer"
@@ -26,7 +29,7 @@ export default function SocialLinks() {
         </svg>
       </a>
       <a
-        href="https://t.me/Abi2013"
+        href={profile.telegram_url}
         aria-label="Telegram"
         target="_blank"
         rel="noopener noreferrer"
