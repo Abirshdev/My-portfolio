@@ -2,18 +2,22 @@
   display: flex; align-items: center; justify-content: center;
 }
 .slide-nav { gap: clamp(1rem, 2.2vw, 2.1rem); }
-#selected-label { margin: 0; color: var(--primary); text-transform: uppercase; font: 600 .94rem var(--mono); letter-spacing: .22em; }
+#work-label { margin: 0; color: var(--primary); text-transform: uppercase; font: 600 .94rem var(--mono); letter-spacing: .22em; }
 .work-arrow {
   border: 1px solid var(--primary); color: var(--primary); border-radius: 50%;
   width: 48px; height: 48px; transition: background .18s, color .18s, transform .2s;
 }
-.work-arrow:first-child svg { transform: rotate(180deg); }
+.work-arrow:first-child svg, .slide-meta a[href="#projects"] svg { transform: rotate(180deg); }
 .work-arrow[aria-disabled="true"] { border-color: var(--border); color: var(--text-3); background: var(--bg-2); cursor: default; }
 .work-arrow[aria-disabled="false"]:hover { background: var(--gold); color: #211808; transform: translateY(-2px); }
 .slide-meta { gap: 1.1rem; margin: .35rem 0 1.5rem; font: .97rem var(--mono); color: var(--text-3); }
 .slide-meta b { color: var(--text); }
 .slide-meta a { gap: .22rem; font: 600 .93rem 'Segoe UI', system-ui, sans-serif; color: var(--primary); min-height: 40px; }
 .slide-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.slide-actions { display: flex; align-items: center; gap: .6rem 1.2rem; flex-wrap: wrap; }
+.slide-actions .work-actions:empty { display: none; }
+.slide-actions .work-actions { gap: 1rem; }
+.slide-actions .work-actions a { gap: .25rem; }
 .spotlight { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-lg); overflow: hidden; }
 .spotlight-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
 .slide-summary, .preview-stage { animation: slide-in .38s ease-out both; }
@@ -31,11 +35,34 @@
   background: #262422; width: 100%; border: 1px solid #a78c58; border-radius: 13px; overflow: hidden;
   box-shadow: 0 20px 40px #0006; transform: perspective(1200px) rotateY(-7deg) rotateZ(1.5deg);
 }
-.preview-browser > div { display: flex; gap: 5px; padding: .6rem .8rem; }
+.browser-strip { display: flex; gap: 5px; padding: .6rem .8rem; }
 .preview-browser i { border-radius: 50%; background: var(--gold); width: 6px; height: 6px; }
 .preview-browser i:nth-child(2) { opacity: .65; }
 .preview-browser i:last-child { opacity: .35; }
-.preview-browser img { width: 100%; aspect-ratio: 1080 / 615; object-fit: contain; object-position: top; background: #f0f4f8; }
+.preview-browser .project-art { aspect-ratio: 1080 / 615; }
+.preview-browser .project-art img { object-fit: contain; background: #f0f4f8; }
+.project-filters ~ #project-results .slide-meta { margin-bottom: 1rem; }
+@media (min-width: 781px) and (max-height: 800px) {
+  .project-filters ~ #project-results .preview-stage { min-height: 21rem; padding-block: 6%; }
+  .project-filters ~ #project-results .spotlight-copy { padding-block: 2rem; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .preview-stage { position: relative; }
+  .preview-browser { transition: transform .25s ease-out; }
+  .spotlight:hover .preview-browser {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(calc(-7deg + var(--ry, 0deg))) rotateZ(1.5deg);
+  }
+  .spotlight:hover .preview-stage::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(260px circle at var(--spot-x) var(--spot-y), #e9b44627, transparent);
+  }
+}
+@media (max-width: 1190px) {
+  .slide-actions .work-actions { gap: .4rem; }
+  .slide-actions .work-actions a { width: 40px; border: 1px solid var(--border); border-radius: 50%; }
+  .slide-actions .work-actions a:hover { border-color: var(--primary); }
+  .slide-actions .work-actions a span { display: none; }
+}
 @media (max-width: 780px) {
   .spotlight-body { grid-template-columns: minmax(0, 1fr); }
   .preview-stage { grid-row: 1; min-height: 0; padding: 7% 12%; }
@@ -43,8 +70,16 @@
   .spotlight-copy { padding: 1.4rem; }
   .spotlight p { font-size: .95rem; }
 }
+@media (max-width: 600px) {
+  .project-filters ~ #project-results .preview-stage { padding-block: 5%; }
+  .project-filters ~ #project-results .spotlight-copy { padding: 1rem 1.2rem; }
+  .project-filters ~ #project-results h3 { margin-block: .6rem; }
+  .project-filters ~ #project-results p { line-height: 1.48; margin-bottom: 1rem; }
+}
 @media (max-width: 410px) {
-  #selected-label { font-size: .79rem; letter-spacing: .16em; }
+  #work-label { font-size: .79rem; letter-spacing: .16em; }
   .work-arrow { width: 44px; height: 44px; }
   .slide-nav { gap: .8rem; }
+  .slide-actions { column-gap: .65rem; }
+  .slide-actions .btn { font-size: .87rem; padding-inline: .85rem; }
 }

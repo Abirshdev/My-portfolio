@@ -1,12 +1,5 @@
 #all-projects { scroll-margin-top: 1.25rem; }
 #all-projects:focus { outline: none; }
-.directory-heading, .directory-heading a, .directory-heading h2 { display: flex; align-items: center; gap: .6rem; }
-.directory-heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem; }
-.portfolio-wrapper .directory-heading h2 { font-size: clamp(1.35rem, 3vw, 2.25rem); margin: 0; }
-.directory-heading h2 span { padding: .28rem .55rem; border-radius: 99px; background: var(--bg-2); font: 600 .9rem var(--mono); color: var(--primary); letter-spacing: 0; }
-.directory-heading a { color: var(--primary); font-weight: 600; font-size: .9rem; min-height: 44px; }
-.directory-heading a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.directory-heading svg { transform: rotate(180deg); }
 .project-filters {
   display: flex; align-items: center; gap: .85rem; padding: .7rem; border-radius: 32px;
   background: var(--surface); border: 1px solid var(--border); margin-bottom: 1.4rem;
@@ -31,9 +24,14 @@
   .project-search { width: 100%; }
 }
 @media (max-width: 600px) {
-  .directory-heading, .project-filters { margin-bottom: .75rem; }
-  .directory-heading a { gap: .25rem; font-size: .8rem; }
-  .project-filters { gap: .65rem; }
+  .project-filters { gap: .5rem; margin-bottom: 1rem; }
   .project-filters .switcher, .project-filters select { width: 100%; }
   .project-filters .switcher button { flex: 1 0 auto; padding-inline: .48rem; font-size: .83rem; }
+}
+@media (min-width: 375px) and (max-width: 600px) {
+  .project-filters { padding: .5rem; }
+  .project-filters select { width: 38%; padding-inline: .35rem; font-size: .84rem; }
+  .project-search { flex: 1; min-width: 0; padding-inline: .5rem; gap: .35rem; }
+  .project-search input { font-size: .84rem; }
+  .project-search svg { width: 16px; }
 }
